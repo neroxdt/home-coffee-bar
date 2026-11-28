@@ -121,6 +121,10 @@ body.in-detail .detail{display:block}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
 .steps li{counter-increment:s;margin:0;border-bottom:1px solid var(--line)}
 .steps li:last-child{border-bottom:0}
+.steps li.ph{counter-increment:none;border-bottom:0;margin-top:14px;padding:6px 0 2px;font:700 13px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.steps li.ph:first-child{margin-top:0}
+details.box summary{cursor:pointer;min-height:32px}
+details.box[open] summary{margin-bottom:10px}
 .steps label{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;cursor:pointer;align-items:start}
 .steps input{appearance:none;-webkit-appearance:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--accent);margin:0;
   display:grid;place-items:center;cursor:pointer;background:var(--card)}
@@ -229,53 +233,47 @@ const OZ = {6: 175, 8: 235, 10: 295, 12: 355, 14: 415, 16: 475, 18: 530};
 const join = (...a) => a.flat();
 
 /* ---------- Shared step blocks ---------- */
+const FROTH_NAME = {
+  "Steamed Milk": "el 1.º dibujo (leche caliente, sin espuma)",
+  "Thin Froth": "el 2.º dibujo (espuma fina)",
+  "Thick Froth": "el 3.º dibujo (espuma alta)",
+  "Cold Foam": "el 4.º dibujo, el copo de nieve ❄ (espuma fría)",
+};
 const S = {
-  prep: [
-    ["Preparar", "Llena el depósito con agua <b>filtrada, fría o a temperatura ambiente</b> (nunca caliente) sin pasar MAX. Revisa que haya granos en la tolva."],
-    ["Preparar", `Pulsa ${K("POWER")}. Pon tu taza sobre la máquina para entibiarla.`],
-  ],
-  basket: (b) => [["Canasta", b === "Luxe"
-    ? "Cambia a la <b>canasta Luxe</b> (la grande): alinea la pestaña grande con la del portafiltro y presiona firme."
-    : "Usa la <b>canasta Doble</b> (la que viene puesta): alinea la pestaña grande con la del portafiltro y presiona firme."]],
-  grind: (prog, extra = "") => [
-    ["Moler", "Pon el <b>embudo</b> sobre el portafiltro alineando las muescas y empuja hasta que encaje."],
-    ["Moler", "Mete el portafiltro con el embudo en el <b>soporte de molienda</b>, nivelado y hasta el fondo, y <b>suéltalo</b>: la máquina lo pesa y enciende las opciones que sirven con esa canasta."],
-    ["Moler", `Gira el ${DIAL("dial START BREW")} hasta <b>${prog}</b>.${extra}`],
-    ["Moler", "Gira el <b>dial de molienda</b> (costado izquierdo) hasta que <b>current</b> sea igual a <b>recommended</b> en la pantalla."],
-    ["Moler", `Pulsa ${K("START GRIND")}. Pita al empezar y al terminar.`],
-  ],
-  temp: [["Opcional", `${K("BREW TEMP")} cambia la temperatura (3 puntos: baja · media · alta). Tueste oscuro: baja o media. Tueste medio/claro: media o alta.`]],
-  tamp: [
-    ["Compactar", "En la pantalla parpadea <b>TAMP</b>. Saca el portafiltro <b>sin quitar el embudo</b> y apóyalo en una superficie firme (con un trapo si es madera)."],
-    ["Compactar", "Mete el <b>compactador</b> (Assisted Tamper) en el embudo y presiona hasta que toque el embudo."],
-    ["Compactar", "Retira compactador y embudo y guárdalos en su lugar, a la izquierda de la máquina."],
-  ],
-  tampQuad: [
-    ["Compactar", "En la pantalla parpadea <b>TAMP</b>. Saca el portafiltro <b>con el embudo puesto</b> y apóyalo en una superficie firme."],
-    ["Compactar", "Compacta con el <b>compactador</b> dentro del embudo hasta que toque el embudo."],
-    ["Compactar", "<b>Quad lleva doble compactado:</b> quita el embudo y compacta otra vez directo sobre el café."],
-    ["Compactar", "Guarda compactador y embudo."],
-  ],
+  prep: [["El café", "Prende la máquina con el botón de encendido <b>⏻</b> (abajo, a la izquierda). Revisa que el tanque de atrás tenga agua y que arriba haya café en grano."]],
+  basket: (b) => [["El café", b === "Luxe"
+    ? "Cambia la canasta del brazo (portafiltro) por la <b>canasta grande</b>: saca la pequeña y presiona la grande hasta que encaje."
+    : "Revisa que el brazo (portafiltro) tenga la <b>canasta pequeña</b>. Viene puesta de fábrica: solo cámbiala si tienes la grande."]],
+  funnel: [["El café", "Pon el <b>embudo</b> (el aro que va encima del brazo) y mete el brazo en el <b>hueco de moler</b> (debajo de los granos) hasta el fondo. <b>Suéltalo</b>: la máquina lo pesa sola y se encienden unas palabras en la pantalla."]],
+  program: (prog) => [["El café", prog === "espresso"
+    ? "En la pantalla debe quedar encendida la palabra <b>espresso</b>. Con la canasta pequeña la máquina la elige sola: <b>no tienes que cambiar nada</b>."
+    : `Gira la <b>perilla grande del centro</b> hasta que se encienda la palabra <b>${prog}</b>.`]],
+  coffeeProgram: (prog, oz) => [["El café", `Gira la <b>perilla grande del centro</b> hasta que se encienda <b>${prog}</b>. Luego pulsa el botón <b>size</b> (a su derecha) hasta que se ilumine el <b>${oz}</b>.`]],
+  numbers: [["El café", "Mira los <b>dos números grandes</b> a la izquierda de la pantalla. <b>Si son iguales, no hagas nada.</b> Si son distintos, gira la <b>rueda del costado izquierdo</b> de la máquina hasta que el número de la izquierda quede igual al de la derecha. La máquina calcula ese número sola: nunca tienes que inventarlo."]],
+  grind: [["El café", "Pulsa el botón de <b>moler</b>: el primero de la izquierda, debajo de la palabra <b>grind</b>. Suena un pitido al empezar y otro al terminar (unos segundos)."]],
+  tamp: [["El café", "Saca el brazo <b>con el embudo puesto</b>, apóyalo en la mesa y aprieta el café con el <b>compactador</b> (la pieza redonda con mango) hasta que tope. Quita el compactador y el embudo."]],
+  tampQuad: [["El café", "Saca el brazo <b>con el embudo puesto</b>, apóyalo en la mesa y aprieta con el <b>compactador</b> hasta que tope. Quita el embudo y <b>aprieta otra vez</b> directo sobre el café."]],
   level: (oz) => oz >= 16
-    ? [["Compactar", `En ${oz} oz <b>sí se compacta</b>: con el embudo puesto, usa el compactador hasta que toque el embudo. Luego retira embudo y compactador.`]]
-    : [["Nivelar", `En ${oz} oz <b>no se compacta</b>: solo sacude suavemente el portafiltro para nivelar el café y quita el embudo.`]],
-  lock: [["Instalar", "Pon el portafiltro en el cabezal: <b>punto naranja con punto naranja</b> y gíralo hasta que quede en la <b>flecha de bloqueo</b>."]],
-  brew: (cup) => [["Extraer", `Pon ${cup} debajo y pulsa ${K("START BREW")}. La barra avanza y pita al terminar.`]],
+    ? [["El café", "Saca el brazo <b>con el embudo puesto</b> y aprieta con el <b>compactador</b> hasta que tope. Quita compactador y embudo."]]
+    : [["El café", "Saca el brazo, dale unos <b>golpecitos suaves</b> para que el café quede parejo y quita el embudo. <b>No hace falta apretar.</b>"]],
+  lock: [["El café", "Pon el brazo bajo la salida de café: <b>punto naranja con punto naranja</b>, y gíralo hacia la derecha hasta que quede firme."]],
+  brew: (cup) => [["El café", `Pon ${cup} debajo y <b>presiona la perilla grande del centro</b>. El café sale en unos 30 segundos y suena un pitido al terminar.`]],
   milk: (style, ml, type = "DAIRY") => [
-    ["Leche", `Llena la jarra con <b>${ml}</b> de leche <b>fría</b>, siempre entre <b>MIN y MAX</b>. Revisa que tenga el batidor puesto.`],
-    ["Leche", "Seca la base de la jarra, ponla en su plataforma y baja la varilla dentro de la jarra."],
-    ["Leche", `Gira el ${DIAL("dial de espuma")} a <b>${style}</b>. Con ${K("MILK TYPE")} elige <b>${type}</b>. Pulsa ${K("START FROTH")} y espera el pitido.`],
-    ["Leche", "Retira la jarra, limpia la varilla con un paño húmedo y bájala a su posición: purga sola."],
+    ["La leche", `Echa <b>${ml}</b> de leche fría en la jarra de metal. Debe quedar <b>entre las dos rayas</b> que tiene por dentro.`],
+    ["La leche", "Pon la jarra en su base (a la derecha) y baja el tubo de vapor para que quede dentro de la leche."],
+    ["La leche", `Gira la <b>perilla de la derecha</b> hasta que se encienda ${FROTH_NAME[style] || style}. Abajo debe decir <b>${type === "DAIRY" ? "dairy" : "plant-based"}</b>${type === "DAIRY" ? " (leche de vaca); si usas leche vegetal, pulsa <b>milk type</b> para cambiar a plant-based" : ""}.`],
+    ["La leche", "<b>Presiona esa misma perilla</b>. Espera el pitido final (1 a 2 minutos)."],
+    ["La leche", "Retira la jarra, limpia el tubo con un trapo húmedo y déjalo en su posición de reposo: se lava solo."],
   ],
-  tapSwirl: [["Leche", "Golpea suave la jarra contra la mesa y hazla girar para quitar burbujas grandes."]],
-  clean: [["Limpiar", "Bota el café usado golpeando la canasta sobre la basura. Enjuaga canasta y portafiltro y sécalos."]],
+  tapSwirl: [["La leche", "Da un golpecito a la jarra contra la mesa y muévela en círculos para quitar las burbujas grandes."]],
+  clean: [["Limpiar", "Saca el brazo, bota el café usado en la basura con un golpe y enjuaga brazo y canasta."]],
 };
 
 /* Base flows */
-const espresso = (cup, prog = "espresso") => join(S.prep, S.basket("Doble"), S.grind(prog), prog === "espresso" ? S.temp : [], S.tamp, S.lock, S.brew(cup));
-const quad = (cup, prog = "quad") => join(S.prep, S.basket("Luxe"), S.grind(prog), S.temp, S.tampQuad, S.lock, S.brew(cup));
-const coffee = (prog, oz, cup, before = [], temp = true) => join(S.prep, S.basket("Luxe"),
-  S.grind(prog, ` Pulsa ${K("SIZE")} hasta <b>${oz} oz</b> (≈${OZ[oz]} ml).`), temp ? S.temp : [], S.level(oz), S.lock, before, S.brew(cup));
+const espresso = (cup, prog = "espresso") => join(S.prep, S.basket("Doble"), S.funnel, S.program(prog), S.numbers, S.grind, S.tamp, S.lock, S.brew(cup));
+const quad = (cup, prog = "quad") => join(S.prep, S.basket("Luxe"), S.funnel, S.program(prog), S.numbers, S.grind, S.tampQuad, S.lock, S.brew(cup));
+const coffee = (prog, oz, cup, before = []) => join(S.prep, S.basket("Luxe"), S.funnel, S.coffeeProgram(prog, oz), S.numbers, S.grind,
+  S.level(oz), S.lock, before.map(([, t]) => ["El café", t]), S.brew(cup));
 
 const TIP_QUEUE = `<b>Ahorra tiempo:</b> mientras sale el café, elige estilo y ${K("MILK TYPE")} y pulsa ${K("START FROTH")}: la espuma arranca sola al terminar el café.`;
 const TIP_SHOT = "Buen espresso: sale lento y parejo, color caramelo, en <b>28–38 segundos</b>. Si sale muy rápido o muy lento, mira <a href='#/problemas'>Problemas</a>.";
@@ -418,7 +416,7 @@ const R = [
     ing: [["Chocolate en polvo o rallado", "20–30 g"], ["Leche entera fría", "200–250 ml"]],
     buttons: ["POWER", "espuma: Steamed Milk", "MILK TYPE: DAIRY", "START FROTH"],
     steps: () => join(S.prep, [["Taza", "Pon el chocolate en el mug con un chorrito de agua caliente o leche y haz una pasta."]],
-      S.milk("Steamed Milk (o Thin Froth si lo quieres espumoso)", "200–250 ml"), [["Servir", "Vierte la leche sobre la pasta de chocolate revolviendo."]]),
+      S.milk("Steamed Milk", "200–250 ml"), [["Servir", "Vierte la leche sobre la pasta de chocolate revolviendo."]]),
     tips: ["Para un mocaccino, agrega un espresso: mira <a href='#/mocaccino'>Mocaccino</a>."]},
   {id: "affogato", cat: "especial", name: "Affogato", short: "Helado “ahogado” en espresso", time: "3 min",
     desc: "Una bola de helado de vainilla con un espresso doble recién hecho encima. Se come de inmediato.",
@@ -456,7 +454,7 @@ const R = [
     ing: [["Hielo", "vaso lleno, antes"], ["Cold brew", "10 oz (≈295 ml)"], ["Leche fría", "60–100 ml"]],
     buttons: ["dial: cold brew", "SIZE: 10 oz", "START GRIND", "START BREW", "espuma: Cold Foam", "START FROTH"],
     steps: () => join(coffee("cold brew", 10, "el vaso lleno de hielo", [["Vaso", "Llena el vaso <b>de hielo</b>."]], false),
-      S.milk("Cold Foam (copo de nieve)", "100 ml"), [["Servir", "Pon la espuma fría encima del cold brew."]], S.clean),
+      S.milk("Cold Foam", "100 ml"), [["Servir", "Pon la espuma fría encima del cold brew."]], S.clean),
     tips: ["La espuma fría no necesita esperar: puedes hacerla mientras sale el café.", TIP_COLD_TEMP]},
   {id: "cold-pressed", cat: "fria", name: "Cold-Pressed Espresso", short: "Espresso extraído en frío", time: "4 min",
     desc: "Programa <b>cold-pressed</b>: espresso a baja temperatura, más suave y dulce. Con canasta Doble muele 18 g y sirve ≈45 ml (con Luxe: 40 g → ≈90–100 ml).",
@@ -471,7 +469,7 @@ const R = [
     ing: [["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml + 100 ml para espuma"], ["Café en grano", "18 g → 45 ml"]],
     buttons: ["dial: cold-pressed", "START GRIND", "TAMP", "START BREW", "espuma: Cold Foam", "START FROTH"],
     steps: () => join([["Vaso", "Llena el vaso de hielo y agrega ≈150 ml de leche fría."]], espresso("el vaso", "cold-pressed"),
-      S.milk("Cold Foam (copo de nieve)", "≈ 100 ml"), [["Servir", "Corona con la espuma fría."]], S.clean),
+      S.milk("Cold Foam", "≈ 100 ml"), [["Servir", "Corona con la espuma fría."]], S.clean),
     tips: ["<b>RINSE:</b> si pides una bebida fría justo después de una caliente, la máquina pide enjuagar. Quita el portafiltro, pon una taza de al menos 355 ml bajo el cabezal y pulsa START BREW (usa ≈250 ml de agua). Mejor: haz primero las frías.", TIP_COLD_TEMP]},
   {id: "over-ice", cat: "fria", name: "Café Over Ice", short: "Café filtrado directo sobre hielo", time: "5 min",
     desc: "Programa <b>over ice</b> del modo coffee: extrae un café más concentrado pensado para diluirse con el hielo.",
@@ -556,6 +554,18 @@ const CREDITS = {
 /* ---------- Guide pages ---------- */
 const PAGES = {
   flujo: () => `
+    <div class="box"><h2>Las piezas, en palabras simples</h2>
+      <table>
+      <tr><td><b>Brazo</b> (portafiltro)</td><td>La pieza con mango donde va el café molido. Se mete primero en el hueco de moler y luego bajo la salida de café.</td></tr>
+      <tr><td><b>Canasta pequeña</b> (Doble)</td><td>Va dentro del brazo. Viene puesta. Para espresso y todas las bebidas con leche.</td></tr>
+      <tr><td><b>Canasta grande</b> (Luxe)</td><td>Para café de taza grande (classic, rich), over ice, cold brew y quad.</td></tr>
+      <tr><td><b>Embudo</b></td><td>Aro que va encima del brazo para que no se riegue el café al moler.</td></tr>
+      <tr><td><b>Compactador</b></td><td>Pieza redonda con mango para apretar el café.</td></tr>
+      <tr><td><b>Perilla grande del centro</b></td><td>Se gira para elegir la bebida y se presiona para que salga el café.</td></tr>
+      <tr><td><b>Rueda del costado izquierdo</b></td><td>Ajusta qué tan fino se muele. Solo se toca si los dos números de la pantalla son distintos.</td></tr>
+      <tr><td><b>Perilla de la derecha</b></td><td>Se gira para elegir el tipo de leche/espuma y se presiona para empezar.</td></tr>
+      <tr><td><b>Jarra y tubo de vapor</b></td><td>La jarra de metal para la leche; el tubo baja dentro de ella.</td></tr>
+      </table></div>
     <div class="box"><h2>El flujo básico (espresso)</h2>
     <p class="muted">Así funciona siempre la ES601. Cada receta repite estos pasos con sus detalles.</p>
     <ol class="steps" data-key="flujo">${stepsHtml(join(espresso("tu taza"), S.clean))}</ol></div>
@@ -572,7 +582,7 @@ const PAGES = {
       <tr><td>classic · rich · over ice · cold brew</td><td>según tamaño</td><td>6 · 8 · 10 · 12 · 14 · 16 · 18 oz</td></tr></table>
       <p class="muted">6 oz ≈ 175 ml · 8 ≈ 235 · 10 ≈ 295 · 12 ≈ 355 · 14 ≈ 415 · 16 ≈ 475 · 18 ≈ 530 ml. En 16 y 18 oz se compacta; en tamaños menores solo se nivela.</p></div>
     <div class="box"><h2>La leche (espumador manos libres)</h2>
-      <ol class="steps" data-key="flujo-leche">${stepsHtml(S.milk("el estilo de tu bebida", "la cantidad de la receta"))}</ol>
+      <ol class="steps" data-key="flujo-leche">${stepsHtml(S.milk("el dibujo del estilo de tu bebida", "la cantidad de la receta"))}</ol>
       <table><tr><th>Estilo</th><th>Para</th></tr>
       <tr><td><b>Steamed Milk</b></td><td>Leche caliente sin espuma: café con leche, cortado, chocolate</td></tr>
       <tr><td><b>Thin Froth</b></td><td>Capa fina y sedosa: latte, flat white, mocaccino</td></tr>
@@ -706,6 +716,7 @@ function panelSvg() {
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const strip = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const BASKET = {"Doble": "Pequeña (viene puesta)", "Luxe": "Grande (Luxe)"};
 const CAT_TAG = {negro: "☕ Negro", leche: "🥛 Con leche", especial: "✨ Especial", fria: "❄ Fría"};
 let filter = "all";
 
@@ -729,8 +740,15 @@ function renderGrid() {
   $("#empty").hidden = list.length > 0;
 }
 
+const PHASE = {Taza: "La taza", Vaso: "El vaso", Agua: "El agua"};
 function stepsHtml(steps) {
-  return steps.map(([phase, txt], i) => `<li><label><input type="checkbox" aria-label="Paso ${i + 1}"><span><span class="phase">${phase}</span>${txt}</span></label></li>`).join("");
+  let prev = "";
+  return steps.map(([phase, txt], i) => {
+    const p = PHASE[phase] || phase;
+    const head = p !== prev ? `<li class="ph" aria-hidden="true">${p}</li>` : "";
+    prev = p;
+    return head + `<li><label><input type="checkbox" aria-label="Paso ${i + 1}: ${p}"><span>${txt}</span></label></li>`;
+  }).join("");
 }
 
 function bindChecklist(root, key) {
@@ -760,25 +778,21 @@ function renderRecipe(r) {
     <div class="facts">
       <div class="fact"><small>Tiempo</small><strong>${r.time}</strong></div>
       <div class="fact"><small>Taza</small><strong>${r.cup}</strong></div>
-      <div class="fact"><small>Canasta</small><strong>${r.basket}</strong></div>
-      <div class="fact"><small>Programa</small><strong>${r.program}</strong></div>
-      <div class="fact"><small>Molienda</small><strong>La recommended</strong></div>
-      <div class="fact"><small>Compactar</small><strong>${r.tamp}</strong></div>
-      <div class="fact"><small>Leche / espuma</small><strong>${r.milk}</strong></div>
-      <div class="fact"><small>Café</small><strong>Colombiano, tostión media</strong></div>
+      <div class="fact"><small>Canasta</small><strong>${BASKET[r.basket] || r.basket}</strong></div>
+      <div class="fact"><small>Leche</small><strong>${r.milk}</strong></div>
     </div>
     <div class="box"><h2>Necesitas</h2><ul class="ing">${r.ing.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul>
       <p class="muted">Agua filtrada en el depósito. Leche entera fría si la receta lleva leche.</p></div>
-    <div class="box"><h2>Botones en orden</h2><div class="btnseq">${r.buttons.map((b) => {
-      const isDial = /^(dial|espuma)/.test(b);
-      return `<span class="k${isDial ? " d" : ""}">${esc(b)}</span>`; }).join('<span class="arrow" aria-hidden="true">→</span>')}</div></div>
     <div class="box"><div class="row"><h2 style="margin:0">Paso a paso</h2><span class="muted" data-count="${r.id}"></span></div>
       <div class="progress" data-bar="${r.id}"><i></i></div>
       <ol class="steps" data-key="${r.id}">${stepsHtml(r.steps())}</ol>
       <div class="row" style="margin-top:10px"><button class="btn" type="button" data-reset="${r.id}">Reiniciar pasos</button>
       <a class="btn primary" href="#/" style="display:inline-flex;align-items:center;text-decoration:none">Listo · volver</a></div></div>
+    <details class="box"><summary><b>Resumen rápido</b> <span class="muted">(para cuando ya te lo sepas)</span></summary><p class="muted">Programa: ${r.program} · Compactar: ${r.tamp}</p><div class="btnseq">${r.buttons.map((b) => {
+      const isDial = /^(dial|espuma)/.test(b);
+      return `<span class="k${isDial ? " d" : ""}">${esc(b)}</span>`; }).join('<span class="arrow" aria-hidden="true">→</span>')}</div></details>
     ${r.tips.map((t) => `<div class="note tip">${t}</div>`).join("")}
-    <div class="note warn"><b>Cuidado</b>Cabezal, portafiltro, varilla y jarra quedan muy calientes. No quites el portafiltro mientras extrae.</div>
+    <div class="note warn"><b>Cuidado</b>La salida de café, el brazo, el tubo de vapor y la jarra quedan muy calientes. No saques el brazo mientras sale el café.</div>
     <h2 class="section-title">Otras bebidas</h2>
     <div class="related">${related.map((x) => `<a href="#/${x.id}">${x.name}</a>`).join("")}<a href="#/flujo">El flujo básico</a><a href="#/limpieza">Limpieza</a></div>`;
 }
