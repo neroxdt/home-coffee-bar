@@ -223,7 +223,7 @@ footer{margin-top:28px;color:var(--ink2);font-size:13px;text-align:center}
 
 /* ==========================================================================
    Controls follow the ES601 panel (US-style unit): espresso / quad / cold-pressed,
-   classic / rich / over ice / cold brew, SIZE 6-18 oz, BREW TEMP, 4 froth styles,
+   classic / rich / over ice / cold brew, SIZE 6-18 oz, brew temp, 4 froth styles,
    DAIRY / PLANT-BASED. No HOT WATER and no STRENGTH button on this panel.
    ========================================================================== */
 
@@ -240,29 +240,29 @@ const FROTH_NAME = {
   "Cold Foam": "el 4.º dibujo, el copo de nieve ❄ (espuma fría)",
 };
 const S = {
-  prep: [["El café", "Prende la máquina con el botón de encendido <b>⏻</b> (abajo, a la izquierda). Revisa que el tanque de atrás tenga agua y que arriba haya café en grano."]],
+  prep: [["El café", "Prende la máquina con el botón <b>⏻</b> (power, abajo a la izquierda). Revisa que el tanque de atrás tenga agua y que arriba haya café en grano."]],
   basket: (b) => [["El café", b === "Luxe"
     ? "Cambia la canasta del brazo (portafiltro) por la <b>canasta grande</b>: saca la pequeña y presiona la grande hasta que encaje."
     : "Revisa que el brazo (portafiltro) tenga la <b>canasta pequeña</b>. Viene puesta de fábrica: solo cámbiala si tienes la grande."]],
   funnel: [["El café", "Pon el <b>embudo</b> (el aro que va encima del brazo) y mete el brazo en el <b>hueco de moler</b> (debajo de los granos) hasta el fondo. <b>Suéltalo</b>: la máquina lo pesa sola y se encienden unas palabras en la pantalla."]],
   program: (prog) => [["El café", prog === "espresso"
     ? "En la pantalla debe quedar encendida la palabra <b>espresso</b>. Con la canasta pequeña la máquina la elige sola: <b>no tienes que cambiar nada</b>."
-    : `Gira la <b>perilla grande del centro</b> hasta que se encienda la palabra <b>${prog}</b>.`]],
-  coffeeProgram: (prog, oz) => [["El café", `Gira la <b>perilla grande del centro</b> hasta que se encienda <b>${prog}</b>. Luego pulsa el botón <b>size</b> (a su derecha) hasta que se ilumine el <b>${oz}</b>.`]],
-  numbers: [["El café", "Mira los <b>dos números grandes</b> a la izquierda de la pantalla. <b>Si son iguales, no hagas nada.</b> Si son distintos, gira la <b>rueda del costado izquierdo</b> de la máquina hasta que el número de la izquierda quede igual al de la derecha. La máquina calcula ese número sola: nunca tienes que inventarlo."]],
-  grind: [["El café", "Pulsa el botón de <b>moler</b>: el primero de la izquierda, debajo de la palabra <b>grind</b>. Suena un pitido al empezar y otro al terminar (unos segundos)."]],
+    : `Gira la perilla <b>start brew</b> (la grande del centro) hasta que se encienda la palabra <b>${prog}</b>.`]],
+  coffeeProgram: (prog, oz) => [["El café", `Gira la perilla <b>start brew</b> (la grande del centro) hasta que se encienda <b>${prog}</b>. Luego pulsa <b>size</b> (a su derecha) hasta que se ilumine el <b>${oz}</b>.`]],
+  numbers: [["El café", "Mira los <b>dos números grandes</b> a la izquierda de la pantalla: <b>current</b> y <b>recommended</b>. <b>Si son iguales, no hagas nada.</b> Si son distintos, gira la <b>rueda del costado izquierdo</b> de la máquina hasta que <b>current</b> quede igual a <b>recommended</b>. La máquina calcula ese número sola: nunca tienes que inventarlo."]],
+  grind: [["El café", "Pulsa el botón <b>grind</b> (el primero de la izquierda). Suena un pitido al empezar y otro al terminar (unos segundos)."]],
   tamp: [["El café", "Saca el brazo <b>con el embudo puesto</b>, apóyalo en la mesa y aprieta el café con el <b>compactador</b> (la pieza redonda con mango) hasta que tope. Quita el compactador y el embudo."]],
   tampQuad: [["El café", "Saca el brazo <b>con el embudo puesto</b>, apóyalo en la mesa y aprieta con el <b>compactador</b> hasta que tope. Quita el embudo y <b>aprieta otra vez</b> directo sobre el café."]],
   level: (oz) => oz >= 16
     ? [["El café", "Saca el brazo <b>con el embudo puesto</b> y aprieta con el <b>compactador</b> hasta que tope. Quita compactador y embudo."]]
     : [["El café", "Saca el brazo, dale unos <b>golpecitos suaves</b> para que el café quede parejo y quita el embudo. <b>No hace falta apretar.</b>"]],
   lock: [["El café", "Pon el brazo bajo la salida de café: <b>punto naranja con punto naranja</b>, y gíralo hacia la derecha hasta que quede firme."]],
-  brew: (cup) => [["El café", `Pon ${cup} debajo y <b>presiona la perilla grande del centro</b>. El café sale en unos 30 segundos y suena un pitido al terminar.`]],
+  brew: (cup) => [["El café", `Pon ${cup} debajo y <b>presiona la perilla start brew</b>. El café sale en unos 30 segundos y suena un pitido al terminar.`]],
   milk: (style, ml, type = "DAIRY") => [
     ["La leche", `Echa <b>${ml}</b> de leche fría en la jarra de metal. Debe quedar <b>entre las dos rayas</b> que tiene por dentro.`],
     ["La leche", "Pon la jarra en su base (a la derecha) y baja el tubo de vapor para que quede dentro de la leche."],
-    ["La leche", `Gira la <b>perilla de la derecha</b> hasta que se encienda ${FROTH_NAME[style] || style}. Abajo debe decir <b>${type === "DAIRY" ? "dairy" : "plant-based"}</b>${type === "DAIRY" ? " (leche de vaca); si usas leche vegetal, pulsa <b>milk type</b> para cambiar a plant-based" : ""}.`],
-    ["La leche", "<b>Presiona esa misma perilla</b>. Espera el pitido final (1 a 2 minutos)."],
+    ["La leche", `Gira la perilla <b>start froth</b> (la de la derecha) hasta que se encienda ${FROTH_NAME[style] || style}. Abajo debe decir <b>${type === "DAIRY" ? "dairy" : "plant-based"}</b>${type === "DAIRY" ? " (leche de vaca); si usas leche vegetal, pulsa <b>milk type</b> para cambiar a plant-based" : ""}.`],
+    ["La leche", "<b>Presiona la perilla start froth</b>. Espera el pitido final (1 a 2 minutos)."],
     ["La leche", "Retira la jarra, limpia el tubo con un trapo húmedo y déjalo en su posición de reposo: se lava solo."],
   ],
   tapSwirl: [["La leche", "Da un golpecito a la jarra contra la mesa y muévela en círculos para quitar las burbujas grandes."]],
@@ -275,10 +275,10 @@ const quad = (cup, prog = "quad") => join(S.prep, S.basket("Luxe"), S.funnel, S.
 const coffee = (prog, oz, cup, before = []) => join(S.prep, S.basket("Luxe"), S.funnel, S.coffeeProgram(prog, oz), S.numbers, S.grind,
   S.level(oz), S.lock, before.map(([, t]) => ["El café", t]), S.brew(cup));
 
-const TIP_QUEUE = `<b>Ahorra tiempo:</b> mientras sale el café, elige estilo y ${K("MILK TYPE")} y pulsa ${K("START FROTH")}: la espuma arranca sola al terminar el café.`;
+const TIP_QUEUE = `<b>Ahorra tiempo:</b> mientras sale el café, elige estilo y ${K("milk type")} y pulsa ${K("start froth")}: la espuma arranca sola al terminar el café.`;
 const TIP_SHOT = "Buen espresso: sale lento y parejo, color caramelo, en <b>28–38 segundos</b>. Si sale muy rápido o muy lento, mira <a href='#/problemas'>Problemas</a>.";
-const TIP_COLD_TEMP = "BREW TEMP no aplica a Over Ice, Cold Brew ni Cold-Pressed.";
-const TIP_ICE_FIRST = "Llena el vaso de hielo <b>antes</b> de pulsar START BREW: el programa cuenta con ese hielo.";
+const TIP_COLD_TEMP = "brew temp no aplica a Over Ice, Cold Brew ni Cold-Pressed.";
+const TIP_ICE_FIRST = "Llena el vaso de hielo <b>antes</b> de pulsar start brew: el programa cuenta con ese hielo.";
 
 /* ---------- Recipes ---------- */
 const CATS = [["negro", "Cafés negros"], ["leche", "Cafés con leche"], ["especial", "Especiales"], ["fria", "Bebidas frías"]];
@@ -288,34 +288,34 @@ const R = [
     desc: "La base de casi todo. Con la canasta Doble, el programa espresso muele 18 g y sirve ≈45 ml.",
     cup: "Taza de espresso (60–90 ml)", basket: "Doble", program: "espresso", tamp: "Sí", milk: "—",
     ing: [["Café en grano", "18 g (lo pesa la máquina)"], ["Resultado", "≈ 45 ml"]],
-    buttons: ["POWER", "dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    buttons: ["⏻ power", "dial: espresso", "grind", "TAMP", "start brew"],
     steps: () => join(espresso("la taza de espresso"), S.clean), tips: [TIP_SHOT]},
   {id: "espresso-quad", cat: "negro", name: "Espresso Quad", short: "Cuatro shots, para compartir o muy cargado", time: "4 min",
     desc: "Con la canasta Luxe el programa <b>quad</b> muele 40 g y sirve ≈90–100 ml. Sirve para dos espressos dobles o una base fuerte.",
     cup: "Taza de 150 ml o dos tazas", basket: "Luxe", program: "quad", tamp: "Sí (dos veces)", milk: "—",
     ing: [["Café en grano", "40 g"], ["Resultado", "≈ 90–100 ml"]],
-    buttons: ["dial: quad", "START GRIND", "TAMP ×2", "START BREW"],
+    buttons: ["dial: quad", "grind", "TAMP ×2", "start brew"],
     steps: () => join(quad("la taza"), S.clean),
     tips: ["Es normal que quede algo de agua sobre la pastilla de café después de un quad."]},
   {id: "americano", cat: "negro", name: "Americano", short: "Espresso alargado con agua caliente", time: "4 min",
     desc: "Tu ES601 <b>no tiene salida de agua caliente</b>: calienta el agua en un hervidor y añade el espresso encima para conservar la crema.",
     cup: "Taza de 250–300 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "—",
     ing: [["Café en grano", "18 g → 45 ml"], ["Agua caliente (hervidor, ≈90 °C)", "100–150 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew"],
     steps: () => join([["Agua", "Calienta el agua en un hervidor y sirve <b>100–150 ml</b> en la taza (deja reposar 30 s si hirvió)."]], espresso("la taza con el agua"), S.clean),
     tips: ["Agua primero, café después: así la crema queda encima."]},
   {id: "cafe-clasico", cat: "negro", name: "Café Classic", short: "Café filtrado balanceado", time: "4 min",
     desc: "El modo coffee de la máquina, como un tinto de cafetera pero molido al momento. Programa <b>classic</b> con la canasta Luxe.",
-    cup: "Mug de 300–400 ml", basket: "Luxe", program: "classic + SIZE", tamp: "Solo en 16 y 18 oz", milk: "Opcional",
+    cup: "Mug de 300–400 ml", basket: "Luxe", program: "classic + size", tamp: "Solo en 16 y 18 oz", milk: "Opcional",
     ing: [["Café en grano", "lo dosifica la máquina"], ["Tamaño sugerido", "10–12 oz (≈295–355 ml)"]],
-    buttons: ["dial: classic", "SIZE: 10–12 oz", "START GRIND", "START BREW"],
+    buttons: ["dial: classic", "size: 10–12 oz", "grind", "start brew"],
     steps: () => join(coffee("classic", 12, "el mug"), S.clean),
     tips: ["Tamaños: 6 · 8 · 10 · 12 · 14 · 16 · 18 oz (≈175 a 530 ml)."]},
   {id: "cafe-rich", cat: "negro", name: "Café Rich", short: "Filtrado más concentrado", time: "4 min",
     desc: "Igual que classic pero más intenso. Es la mejor base para <a href='#/cafe-con-leche'>café con leche</a>.",
-    cup: "Mug de 300 ml", basket: "Luxe", program: "rich + SIZE", tamp: "Solo en 16 y 18 oz", milk: "Opcional",
+    cup: "Mug de 300 ml", basket: "Luxe", program: "rich + size", tamp: "Solo en 16 y 18 oz", milk: "Opcional",
     ing: [["Café en grano", "lo dosifica la máquina"], ["Tamaño sugerido", "8–10 oz (≈235–295 ml)"]],
-    buttons: ["dial: rich", "SIZE: 8–10 oz", "START GRIND", "START BREW"],
+    buttons: ["dial: rich", "size: 8–10 oz", "grind", "start brew"],
     steps: () => join(coffee("rich", 10, "el mug"), S.clean), tips: []},
 
   /* --- Cafés con leche --- */
@@ -323,35 +323,35 @@ const R = [
     desc: "Espresso doble con leche y una capa alta de espuma: estilo <b>Thick Froth</b>.",
     cup: "Taza de 180–220 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thick Froth",
     ing: [["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 150 ml"], ["Cacao o canela", "opcional"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thick Froth", "MILK TYPE: DAIRY", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew", "espuma: Thick Froth", "milk type: dairy", "start froth"],
     steps: () => join(espresso("la taza"), S.milk("Thick Froth", "≈ 150 ml"), S.tapSwirl, [["Servir", "Vierte la leche sobre el espresso; la espuma cae al final. Cacao encima si quieres."]], S.clean),
     tips: [TIP_QUEUE]},
   {id: "latte", cat: "leche", name: "Latte", short: "Suave, con espuma fina", time: "5 min",
     desc: "Más leche y una capa delgada y sedosa: estilo <b>Thin Froth</b>.",
     cup: "Vaso o taza de 300–350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
     ing: [["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 200 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew", "espuma: Thin Froth", "start froth"],
     steps: () => join(espresso("el vaso"), S.milk("Thin Froth", "≈ 200 ml"), S.tapSwirl, [["Servir", "Vierte la leche sobre el espresso en un hilo constante."]], S.clean),
     tips: [TIP_QUEUE]},
   {id: "flat-white", cat: "leche", name: "Flat White", short: "Más café, menos leche", time: "5 min",
     desc: "Taza más pequeña que el latte; el café se siente más.",
     cup: "Taza de 160–180 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
     ing: [["Café en grano", "18 g → 45 ml"], ["Leche servida", "≈ 120 ml"], ["Leche en la jarra", "≈ 150 ml (o hasta MIN)"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew", "espuma: Thin Froth", "start froth"],
     steps: () => join(espresso("la taza"), S.milk("Thin Froth", "≈ 150 ml"), S.tapSwirl, [["Servir", "Sirve ≈120 ml: la espuma debe quedar como una capa delgada."]], S.clean),
     tips: ["Pon en la jarra un poco más de lo que sirves: necesita al menos la línea MIN para espumar."]},
   {id: "cortado", cat: "leche", name: "Cortado", short: "Espresso con un poco de leche caliente", time: "5 min",
     desc: "Mitad espresso, mitad leche caliente casi sin espuma: estilo <b>Steamed Milk</b>.",
     cup: "Vaso pequeño o taza de 120 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Steamed Milk",
     ing: [["Café en grano", "18 g → 45 ml"], ["Leche servida", "45–60 ml"], ["Leche en la jarra", "hasta la línea MIN (sobra)"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Steamed Milk", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew", "espuma: Steamed Milk", "start froth"],
     steps: () => join(espresso("el vaso"), S.milk("Steamed Milk", "leche hasta la línea MIN"), [["Servir", "Sirve solo <b>45–60 ml</b> de leche sobre el espresso. Guarda o toma el resto."]], S.clean),
     tips: ["La jarra no espuma por debajo de MIN; por eso sobra leche en bebidas pequeñas."]},
   {id: "latte-macchiato", cat: "leche", name: "Latte Macchiato", short: "Leche primero, café encima", time: "6 min",
     desc: "Vaso alto con leche espumada y el espresso vertido encima para formar capas.",
     cup: "Vaso alto de vidrio de 300–350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thick Froth",
     ing: [["Leche entera fría", "≈ 200 ml"], ["Café en grano", "18 g → 45 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)", "espuma: Thick Froth", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew (tacita aparte)", "espuma: Thick Froth", "start froth"],
     steps: () => join(espresso("una tacita aparte"), S.milk("Thick Froth", "≈ 200 ml"),
       [["Servir", "Pasa la leche espumada al vaso alto y espera 20–30 s."], ["Servir", "Vierte el espresso despacio por el centro: se forman las capas."]], S.clean),
     tips: []},
@@ -359,14 +359,14 @@ const R = [
     desc: "Espresso doble con una o dos cucharadas de espuma encima.",
     cup: "Taza de espresso (90 ml)", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thick Froth",
     ing: [["Café en grano", "18 g → 45 ml"], ["Espuma", "1–2 cucharadas"], ["Leche en la jarra", "hasta la línea MIN (sobra)"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thick Froth", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew", "espuma: Thick Froth", "start froth"],
     steps: () => join(espresso("la taza"), S.milk("Thick Froth", "leche hasta la línea MIN"), [["Servir", "Con una cuchara pon <b>1–2 cucharadas de espuma</b> sobre el espresso."]], S.clean),
     tips: ["La leche que sobra te sirve para un cortado o para el café de otra persona."]},
   {id: "cafe-con-leche", cat: "leche", name: "Café con leche", short: "Café Rich + leche caliente", time: "5 min",
     desc: "El de toda la vida: café filtrado <b>rich</b> con leche caliente sin espuma (<b>Steamed Milk</b>).",
     cup: "Mug de 350–400 ml", basket: "Luxe", program: "rich 8 oz", tamp: "No (8 oz)", milk: "Entera · Steamed Milk",
     ing: [["Café en grano", "lo dosifica la máquina"], ["Café rich", "8 oz (≈235 ml)"], ["Leche entera fría", "100–120 ml"]],
-    buttons: ["dial: rich", "SIZE: 8 oz", "START GRIND", "START BREW", "espuma: Steamed Milk", "START FROTH"],
+    buttons: ["dial: rich", "size: 8 oz", "grind", "start brew", "espuma: Steamed Milk", "start froth"],
     steps: () => join(coffee("rich", 8, "el mug"), S.milk("Steamed Milk", "100–120 ml"), [["Servir", "Agrega la leche caliente al café. Azúcar al gusto."]], S.clean),
     tips: [TIP_QUEUE]},
 
@@ -375,46 +375,46 @@ const R = [
     desc: "El chocolate va <b>en la taza</b>, nunca en la máquina ni en la jarra.",
     cup: "Taza o vaso de 300 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
     ing: [["Chocolate en polvo o salsa", "15–20 g"], ["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "150–180 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew", "espuma: Thin Froth", "start froth"],
     steps: () => join([["Taza", "Pon el chocolate en el fondo de la taza."]], espresso("la taza con el chocolate"), [["Taza", "Revuelve hasta disolver el chocolate."]],
       S.milk("Thin Froth", "150–180 ml"), [["Servir", "Vierte la leche. Cacao encima, opcional."]], S.clean), tips: []},
   {id: "caramel-latte", cat: "especial", name: "Caramel Latte", short: "Latte con caramelo", time: "5 min",
     desc: "Latte con sirope o salsa de caramelo mezclado con el espresso.",
     cup: "Vaso o taza de 350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
     ing: [["Caramelo (sirope o salsa)", "15–20 ml"], ["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 200 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew", "espuma: Thin Froth", "start froth"],
     steps: () => join([["Taza", "Pon el caramelo en el vaso."]], espresso("el vaso"), [["Taza", "Mezcla el espresso con el caramelo."]], S.milk("Thin Froth", "≈ 200 ml"), [["Servir", "Vierte la leche."]], S.clean), tips: []},
   {id: "vanilla-latte", cat: "especial", name: "Vanilla Latte", short: "Latte con vainilla", time: "5 min",
     desc: "Latte con sirope de vainilla.",
     cup: "Vaso o taza de 350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
     ing: [["Sirope de vainilla", "10–15 ml"], ["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 200 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew", "espuma: Thin Froth", "start froth"],
     steps: () => join([["Taza", "Pon el sirope de vainilla en el vaso."]], espresso("el vaso"), S.milk("Thin Froth", "≈ 200 ml"), [["Servir", "Vierte la leche y revuelve suave."]], S.clean), tips: []},
   {id: "caramel-macchiato", cat: "especial", name: "Caramel Macchiato", short: "Vainilla, leche, espresso y caramelo encima", time: "6 min",
     desc: "Por capas: vainilla y leche abajo, espresso encima y un hilo de caramelo al final.",
     cup: "Vaso de vidrio de 350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
     ing: [["Sirope de vainilla", "10 ml"], ["Leche entera fría", "≈ 200 ml"], ["Café en grano", "18 g → 45 ml"], ["Salsa de caramelo", "10–15 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)", "espuma: Thin Froth", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew (tacita aparte)", "espuma: Thin Froth", "start froth"],
     steps: () => join([["Taza", "Pon la vainilla en el vaso."]], espresso("una tacita aparte"), S.milk("Thin Froth", "≈ 200 ml"),
       [["Servir", "Vierte la leche en el vaso con la vainilla."], ["Servir", "Echa el espresso despacio por el centro."], ["Servir", "Termina con un hilo de caramelo en cuadrícula."]], S.clean), tips: []},
   {id: "honey-latte", cat: "especial", name: "Honey Latte", short: "Latte endulzado con miel", time: "5 min",
     desc: "La miel se disuelve mejor en el espresso caliente, antes de la leche.",
     cup: "Taza de 300–350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
     ing: [["Miel", "10–15 g (1 cucharada)"], ["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 200 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew", "espuma: Thin Froth", "start froth"],
     steps: () => join([["Taza", "Pon la miel en la taza."]], espresso("la taza con la miel"), [["Taza", "Revuelve hasta disolver la miel."]], S.milk("Thin Froth", "≈ 200 ml"), [["Servir", "Vierte la leche."]], S.clean), tips: []},
   {id: "latte-canela", cat: "especial", name: "Latte de canela", short: "Latte con canela", time: "5 min",
     desc: "Canela mezclada con el espresso y un poco más espolvoreada encima.",
     cup: "Taza de 300–350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
     ing: [["Canela en polvo", "¼ cucharadita + una pizca"], ["Azúcar o panela (opcional)", "al gusto"], ["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 200 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew", "espuma: Thin Froth", "start froth"],
     steps: () => join([["Taza", "Pon la canela (y el azúcar si quieres) en la taza."]], espresso("la taza"), [["Taza", "Revuelve bien."]], S.milk("Thin Froth", "≈ 200 ml"), [["Servir", "Vierte la leche y espolvorea canela encima."]], S.clean),
     tips: ["Nunca pongas canela en la jarra ni en la tolva: solo en la taza."]},
   {id: "chocolate-caliente", cat: "especial", name: "Chocolate caliente", short: "Sin café: leche + chocolate", time: "3 min",
     desc: "Solo usa el espumador. El chocolate va en la taza, nunca en la jarra.",
     cup: "Mug de 300 ml", basket: "—", program: "Solo espuma", tamp: "—", milk: "Entera · Steamed Milk o Thin Froth",
     ing: [["Chocolate en polvo o rallado", "20–30 g"], ["Leche entera fría", "200–250 ml"]],
-    buttons: ["POWER", "espuma: Steamed Milk", "MILK TYPE: DAIRY", "START FROTH"],
+    buttons: ["⏻ power", "espuma: Steamed Milk", "milk type: dairy", "start froth"],
     steps: () => join(S.prep, [["Taza", "Pon el chocolate en el mug con un chorrito de agua caliente o leche y haz una pasta."]],
       S.milk("Steamed Milk", "200–250 ml"), [["Servir", "Vierte la leche sobre la pasta de chocolate revolviendo."]]),
     tips: ["Para un mocaccino, agrega un espresso: mira <a href='#/mocaccino'>Mocaccino</a>."]},
@@ -422,7 +422,7 @@ const R = [
     desc: "Una bola de helado de vainilla con un espresso doble recién hecho encima. Se come de inmediato.",
     cup: "Copa o taza ancha de 150 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "—",
     ing: [["Helado de vainilla", "1 bola (60–80 g)"], ["Café en grano", "18 g → 45 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew"],
     steps: () => join(espresso("una tacita aparte"), [["Servir", "Saca la bola de helado justo cuando el café termine."], ["Servir", "Vierte el espresso caliente sobre el helado y sirve ya."]], S.clean),
     tips: ["Extrae en tacita aparte: si el helado espera bajo la máquina, se derrite antes."]},
 
@@ -431,28 +431,28 @@ const R = [
     desc: "Espresso doble caliente sobre hielo y leche fría. Si lo prefieres más suave, mira <a href='#/cold-pressed-latte'>Cold-Pressed Latte</a>.",
     cup: "Vaso alto de 400 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Fría (sin espumar)",
     ing: [["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml"], ["Café en grano", "18 g → 45 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew"],
     steps: () => join([["Vaso", "Llena el vaso de hielo y agrega la leche fría."]], espresso("el vaso"), [["Servir", "Revuelve y sirve."]], S.clean),
     tips: ["Opcional: corona con <b>Cold Foam</b> (dial de espuma en el copo de nieve)."]},
   {id: "iced-americano", cat: "fria", name: "Iced Americano", short: "Espresso + agua fría + hielo", time: "4 min",
     desc: "Espresso doble sobre agua fría y hielo.",
     cup: "Vaso alto de 350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "—",
     ing: [["Hielo", "vaso lleno"], ["Agua fría filtrada", "≈ 120 ml"], ["Café en grano", "18 g → 45 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew"],
     steps: () => join([["Vaso", "Llena el vaso de hielo y agrega ≈120 ml de agua fría."]], espresso("el vaso"), S.clean),
     tips: ["Versión más suave: usa el programa <b>cold-pressed</b> en vez de espresso."]},
   {id: "cold-brew", cat: "fria", name: "Cold Brew", short: "Programa propio, sobre hielo", time: "6–8 min",
     desc: "Programa <b>cold brew</b> del modo coffee con la canasta Luxe. Es la versión rápida de la máquina, no un cold brew de 12 horas.",
-    cup: "Vaso grande con hielo", basket: "Luxe", program: "cold brew + SIZE", tamp: "Solo en 16 y 18 oz", milk: "—",
+    cup: "Vaso grande con hielo", basket: "Luxe", program: "cold brew + size", tamp: "Solo en 16 y 18 oz", milk: "—",
     ing: [["Hielo", "vaso lleno, ANTES de preparar"], ["Café en grano", "lo dosifica la máquina"], ["Tamaño sugerido", "10–12 oz"]],
-    buttons: ["dial: cold brew", "SIZE", "START GRIND", "START BREW"],
+    buttons: ["dial: cold brew", "size", "grind", "start brew"],
     steps: () => join(coffee("cold brew", 12, "el vaso lleno de hielo", [["Vaso", "Llena el vaso <b>de hielo</b>."]], false), S.clean),
     tips: [TIP_ICE_FIRST, TIP_COLD_TEMP]},
   {id: "cold-brew-leche", cat: "fria", name: "Cold Brew con leche", short: "Cold brew + leche o espuma fría", time: "7 min",
     desc: "Cold brew de la máquina con un chorro de leche fría o, mejor, una capa de <b>Cold Foam</b>.",
     cup: "Vaso de 400 ml", basket: "Luxe", program: "cold brew 10 oz", tamp: "No (10 oz)", milk: "Fría · Cold Foam",
     ing: [["Hielo", "vaso lleno, antes"], ["Cold brew", "10 oz (≈295 ml)"], ["Leche fría", "60–100 ml"]],
-    buttons: ["dial: cold brew", "SIZE: 10 oz", "START GRIND", "START BREW", "espuma: Cold Foam", "START FROTH"],
+    buttons: ["dial: cold brew", "size: 10 oz", "grind", "start brew", "espuma: Cold Foam", "start froth"],
     steps: () => join(coffee("cold brew", 10, "el vaso lleno de hielo", [["Vaso", "Llena el vaso <b>de hielo</b>."]], false),
       S.milk("Cold Foam", "100 ml"), [["Servir", "Pon la espuma fría encima del cold brew."]], S.clean),
     tips: ["La espuma fría no necesita esperar: puedes hacerla mientras sale el café.", TIP_COLD_TEMP]},
@@ -460,29 +460,29 @@ const R = [
     desc: "Programa <b>cold-pressed</b>: espresso a baja temperatura, más suave y dulce. Con canasta Doble muele 18 g y sirve ≈45 ml (con Luxe: 40 g → ≈90–100 ml).",
     cup: "Vaso corto con 2–3 hielos", basket: "Doble (o Luxe para cuádruple)", program: "cold-pressed", tamp: "Sí", milk: "—",
     ing: [["Café en grano", "18 g → 45 ml"], ["Hielo", "2–3 cubos (opcional)"]],
-    buttons: ["dial: cold-pressed", "START GRIND", "TAMP", "START BREW"],
+    buttons: ["dial: cold-pressed", "grind", "TAMP", "start brew"],
     steps: () => join(espresso("el vaso", "cold-pressed"), S.clean),
     tips: ["Si justo antes hiciste una bebida caliente, la máquina puede pedir <b>RINSE</b>: mira la nota de <a href='#/cold-pressed-latte'>Cold-Pressed Latte</a>.", TIP_COLD_TEMP]},
   {id: "cold-pressed-latte", cat: "fria", name: "Cold-Pressed Latte", short: "Cold-pressed + leche fría + espuma fría", time: "5 min",
     desc: "La versión más suave del latte frío: cold-pressed doble, leche fría, hielo y Cold Foam encima.",
     cup: "Vaso alto de 400 ml", basket: "Doble", program: "cold-pressed", tamp: "Sí", milk: "Fría · Cold Foam",
     ing: [["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml + 100 ml para espuma"], ["Café en grano", "18 g → 45 ml"]],
-    buttons: ["dial: cold-pressed", "START GRIND", "TAMP", "START BREW", "espuma: Cold Foam", "START FROTH"],
+    buttons: ["dial: cold-pressed", "grind", "TAMP", "start brew", "espuma: Cold Foam", "start froth"],
     steps: () => join([["Vaso", "Llena el vaso de hielo y agrega ≈150 ml de leche fría."]], espresso("el vaso", "cold-pressed"),
       S.milk("Cold Foam", "≈ 100 ml"), [["Servir", "Corona con la espuma fría."]], S.clean),
-    tips: ["<b>RINSE:</b> si pides una bebida fría justo después de una caliente, la máquina pide enjuagar. Quita el portafiltro, pon una taza de al menos 355 ml bajo el cabezal y pulsa START BREW (usa ≈250 ml de agua). Mejor: haz primero las frías.", TIP_COLD_TEMP]},
+    tips: ["<b>RINSE:</b> si pides una bebida fría justo después de una caliente, la máquina pide enjuagar. Quita el portafiltro, pon una taza de al menos 355 ml bajo el cabezal y pulsa start brew (usa ≈250 ml de agua). Mejor: haz primero las frías.", TIP_COLD_TEMP]},
   {id: "over-ice", cat: "fria", name: "Café Over Ice", short: "Café filtrado directo sobre hielo", time: "5 min",
     desc: "Programa <b>over ice</b> del modo coffee: extrae un café más concentrado pensado para diluirse con el hielo.",
-    cup: "Vaso grande con hielo", basket: "Luxe", program: "over ice + SIZE", tamp: "Solo en 16 y 18 oz", milk: "Opcional",
+    cup: "Vaso grande con hielo", basket: "Luxe", program: "over ice + size", tamp: "Solo en 16 y 18 oz", milk: "Opcional",
     ing: [["Hielo", "vaso lleno, ANTES de preparar"], ["Café en grano", "lo dosifica la máquina"], ["Tamaño sugerido", "10–12 oz"]],
-    buttons: ["dial: over ice", "SIZE", "START GRIND", "START BREW"],
+    buttons: ["dial: over ice", "size", "grind", "start brew"],
     steps: () => join(coffee("over ice", 12, "el vaso lleno de hielo", [["Vaso", "Llena el vaso <b>de hielo</b>."]], false), S.clean),
     tips: [TIP_ICE_FIRST, TIP_COLD_TEMP]},
   {id: "espresso-tonic", cat: "fria", name: "Espresso Tonic", short: "Agua tónica + hielo + espresso", time: "4 min",
     desc: "Refrescante y burbujeante: espresso doble vertido despacio sobre agua tónica con hielo.",
     cup: "Vaso alto de 350 ml", basket: "Doble", program: "espresso (o cold-pressed)", tamp: "Sí", milk: "—",
     ing: [["Hielo", "vaso lleno"], ["Agua tónica fría", "120–150 ml"], ["Café en grano", "18 g → 45 ml"], ["Rodaja de naranja o limón", "opcional"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew (tacita aparte)"],
     steps: () => join([["Vaso", "Llena el vaso de hielo y sirve la tónica despacio, inclinando el vaso."]], espresso("una tacita aparte"),
       [["Servir", "Vierte el espresso muy despacio sobre la tónica (hace espuma)."]], S.clean),
     tips: ["Con <b>cold-pressed</b> queda más suave y menos amargo."]},
@@ -490,25 +490,25 @@ const R = [
     desc: "Mezcla el chocolate con el espresso caliente antes de enfriarlo.",
     cup: "Vaso alto de 400 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Fría",
     ing: [["Salsa o polvo de chocolate", "15–20 g"], ["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml"], ["Café en grano", "18 g → 45 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew (tacita aparte)"],
     steps: () => join(espresso("una tacita aparte"), [["Mezclar", "Disuelve el chocolate en el espresso caliente."], ["Vaso", "Llena el vaso de hielo y leche fría."], ["Servir", "Vierte la mezcla de espresso y chocolate y revuelve."]], S.clean), tips: []},
   {id: "iced-caramel", cat: "fria", name: "Iced Latte de Caramelo", short: "Iced latte + caramelo", time: "5 min",
     desc: "Caramelo mezclado con el espresso y un hilo extra encima.",
     cup: "Vaso alto de 400 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Fría",
     ing: [["Caramelo", "15–20 ml"], ["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml"], ["Café en grano", "18 g → 45 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew (tacita aparte)"],
     steps: () => join(espresso("una tacita aparte"), [["Mezclar", "Mezcla el caramelo con el espresso caliente."], ["Vaso", "Llena el vaso de hielo y leche fría."], ["Servir", "Vierte la mezcla y termina con un hilo de caramelo."]], S.clean), tips: []},
   {id: "iced-vanilla", cat: "fria", name: "Iced Latte de Vainilla", short: "Iced latte + vainilla", time: "4 min",
     desc: "El sirope de vainilla se mezcla bien en frío.",
     cup: "Vaso alto de 400 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Fría",
     ing: [["Sirope de vainilla", "10–15 ml"], ["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml"], ["Café en grano", "18 g → 45 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew"],
     steps: () => join([["Vaso", "Pon la vainilla en el vaso, llénalo de hielo y agrega la leche fría."]], espresso("el vaso"), [["Servir", "Revuelve y sirve."]], S.clean), tips: []},
   {id: "iced-honey", cat: "fria", name: "Iced Latte de Miel", short: "Iced latte + miel", time: "5 min",
     desc: "La miel no se disuelve en frío: mézclala primero con el espresso caliente.",
     cup: "Vaso alto de 400 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Fría",
     ing: [["Miel", "10–15 g"], ["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml"], ["Café en grano", "18 g → 45 ml"]],
-    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)"],
+    buttons: ["dial: espresso", "grind", "TAMP", "start brew (tacita aparte)"],
     steps: () => join(espresso("una tacita con la miel"), [["Mezclar", "Revuelve hasta disolver la miel."], ["Vaso", "Llena el vaso de hielo y leche fría."], ["Servir", "Vierte el espresso con miel y revuelve."]], S.clean), tips: []},
 ];
 
@@ -561,9 +561,9 @@ const PAGES = {
       <tr><td><b>Canasta grande</b> (Luxe)</td><td>Para café de taza grande (classic, rich), over ice, cold brew y quad.</td></tr>
       <tr><td><b>Embudo</b></td><td>Aro que va encima del brazo para que no se riegue el café al moler.</td></tr>
       <tr><td><b>Compactador</b></td><td>Pieza redonda con mango para apretar el café.</td></tr>
-      <tr><td><b>Perilla grande del centro</b></td><td>Se gira para elegir la bebida y se presiona para que salga el café.</td></tr>
+      <tr><td><b>start brew</b> (perilla grande del centro)</td><td>Se gira para elegir la bebida y se presiona para que salga el café.</td></tr>
       <tr><td><b>Rueda del costado izquierdo</b></td><td>Ajusta qué tan fino se muele. Solo se toca si los dos números de la pantalla son distintos.</td></tr>
-      <tr><td><b>Perilla de la derecha</b></td><td>Se gira para elegir el tipo de leche/espuma y se presiona para empezar.</td></tr>
+      <tr><td><b>start froth</b> (perilla de la derecha)</td><td>Se gira para elegir el tipo de leche/espuma y se presiona para empezar.</td></tr>
       <tr><td><b>Jarra y tubo de vapor</b></td><td>La jarra de metal para la leche; el tubo baja dentro de ella.</td></tr>
       </table></div>
     <div class="box"><h2>El flujo básico (espresso)</h2>
@@ -588,30 +588,30 @@ const PAGES = {
       <tr><td><b>Thin Froth</b></td><td>Capa fina y sedosa: latte, flat white, mocaccino</td></tr>
       <tr><td><b>Thick Froth</b></td><td>Espuma alta y esponjosa: cappuccino, macchiato</td></tr>
       <tr><td><b>Cold Foam</b> ❄</td><td>Espuma fría para bebidas con hielo</td></tr></table>
-      <div class="note tip"><b>Buenas prácticas del manual</b>Leche fría de la nevera; la entera espuma mejor. Vegetal: versión barista y elige PLANT-BASED. La UHT puede variar. La de coco calienta pero no hace espuma estable.</div>
+      <div class="note tip"><b>Buenas prácticas del manual</b>Leche fría de la nevera; la entera espuma mejor. Vegetal: versión barista y elige plant-based. La UHT puede variar. La de coco calienta pero no hace espuma estable.</div>
       <div class="note warn"><b>Nunca</b>espumes directo en la taza, ni sin la bandeja de goteo puesta, ni con chocolate, sirope o canela en la jarra.</div></div>`,
   botones: () => `
     <div class="box panel"><h2>Panel de control</h2>
       <p class="muted">Esquema de tu panel (no a escala). Hay controles cuya posición deduje de la foto: si alguno no coincide, avísame.</p>
       ${panelSvg()}
       ${[
-        ["START GRIND", "Muele la dosis. Mantenlo pulsado para vaciar granos al cambiar de café."],
-        ["BREW TEMP", "Temperatura de extracción: 3 puntos (baja · media · alta). No aplica a over ice, cold brew ni cold-pressed."],
-        ["POWER", "Enciende y apaga. Se apaga sola tras 20 minutos sin uso."],
-        ["DESCALE", "Se ilumina cuando toca descalcificar (≈90 min)."],
-        ["Dial / START BREW", "Gíralo para elegir programa (espresso, quad, cold-pressed, classic, rich, over ice, cold brew); púlsalo para extraer."],
-        ["SIZE", "Tamaño del modo coffee: 6, 8, 10, 12, 14, 16 o 18 oz."],
-        ["MILK TYPE", "dairy (leche de vaca) o plant-based (vegetal)."],
-        ["Dial de espuma / START FROTH", "Gíralo para el estilo (Steamed, Thin, Thick, Cold Foam); púlsalo para espumar. Mantenlo 3 s para espumar a mano."],
-        ["CLEAN", "Se ilumina cuando toca el ciclo de limpieza (≈6 min)."],
-        ["PURGE", "Enjuaga la varilla de vapor (con la varilla abajo)."],
+        ["grind", "Muele la dosis. Mantenlo pulsado para vaciar granos al cambiar de café."],
+        ["brew temp", "Temperatura de extracción: 3 puntos (baja · media · alta). No aplica a over ice, cold brew ni cold-pressed."],
+        ["⏻ power", "Enciende y apaga. Se apaga sola tras 20 minutos sin uso."],
+        ["descale", "Se ilumina cuando toca descalcificar (≈90 min)."],
+        ["Dial / start brew", "Gíralo para elegir programa (espresso, quad, cold-pressed, classic, rich, over ice, cold brew); púlsalo para extraer."],
+        ["size", "Tamaño del modo coffee: 6, 8, 10, 12, 14, 16 o 18 oz."],
+        ["milk type", "dairy (leche de vaca) o plant-based (vegetal)."],
+        ["Dial de espuma / start froth", "Gíralo para el estilo (Steamed, Thin, Thick, Cold Foam); púlsalo para espumar. Mantenlo 3 s para espumar a mano."],
+        ["clean", "Se ilumina cuando toca el ciclo de limpieza (≈6 min)."],
+        ["purge", "Enjuaga la varilla de vapor (con la varilla abajo)."],
       ].map((c, i) => `<div class="ctl"><span class="n">${String.fromCharCode(65 + i)}</span><strong>${c[0]}</strong><span>${c[1]}</span></div>`).join("")}
       <div class="ctl"><span class="n">⚙</span><strong>Dial de molienda</strong><span>Al costado izquierdo. 1 = más fino, 25 = más grueso. Haz que <b>current</b> sea igual a <b>recommended</b>.</span></div>
     </div>
     <div class="box"><h2>Lo que tu máquina NO tiene</h2>
       <p>Tu ES601 <b>no tiene salida de agua caliente</b> (HOT WATER) ni botón <b>STRENGTH</b>. Para el americano usa un hervidor. Para un café más fuerte usa <b>rich</b> en vez de classic, o una canasta y un tamaño más concentrados.</p></div>
     <div class="box"><h2>Menú de ajustes</h2>
-      <p>Mantén ${K("BREW TEMP")} 3 segundos (en algunas versiones es ${K("SIZE")}). Gira el dial central para moverte y confirma con ${K("START BREW")}.</p>
+      <p>Mantén ${K("brew temp")} 3 segundos (en algunas versiones es ${K("size")}). Gira el dial central para moverte y confirma con ${K("start brew")}.</p>
       <table><tr><th>Código</th><th>Ajuste</th></tr>
       <tr><td>h01</td><td>Pitidos ON/OFF</td></tr><tr><td>h02</td><td>Modo Eco</td></tr>
       <tr><td>h03</td><td>Mostrar molienda recomendada</td></tr><tr><td>h04</td><td>Reiniciar Barista Assist</td></tr>
@@ -638,9 +638,9 @@ const PAGES = {
       <p><b>Molino:</b> con uso diario, límpialo al menos una vez por semana (más seguido con tueste oscuro o descafeinado). Con la máquina apagada y desenchufada: vacía la tolva, retírala, saca la muela girándola (flechas naranjas con <b>ALIGN</b>) y límpiala solo con el cepillo.</p>
       <p><b>Varilla:</b> si se tapa, usa la aguja del cepillo de limpieza; para limpiarla a fondo, quita la punta con la llave hexagonal del cepillo.</p></div>
     <div class="box"><h2>Ciclos que pide la máquina</h2>
-      <h3>CLEAN — ≈ 6 minutos</h3><p>Cuando se ilumina ${K("CLEAN")}: bandeja vacía, depósito hasta MAX, canasta Doble + <b>disco de limpieza</b> (asa hacia arriba) + <b>1 pastilla de limpieza</b> en el centro. Instala el portafiltro, pulsa ${K("CLEAN")} y luego el dial central. Al final lava portafiltro y bandeja.</p>
-      <h3>DESCALE — ≈ 90 minutos</h3><p>Cuando se ilumina ${K("DESCALE")}: bandeja vacía. Disuelve el polvo antical Ninja en 1 L de agua en el depósito (o 500 ml de vinagre blanco + agua hasta la línea <b>Descale</b>). Canasta Doble en el portafiltro, portafiltro puesto, jarra en su plataforma con la varilla dentro y un recipiente de 500 ml debajo. Pulsa ${K("DESCALE")} y luego el dial central.</p>
-      <p>Al terminar: lava portafiltro, bandeja y jarra; llena el depósito con agua limpia; corre un café <b>classic 12 oz</b> para enjuagar y luego ${K("PURGE")} sin la jarra.</p>
+      <h3>clean — ≈ 6 minutos</h3><p>Cuando se ilumina ${K("clean")}: bandeja vacía, depósito hasta MAX, canasta Doble + <b>disco de limpieza</b> (asa hacia arriba) + <b>1 pastilla de limpieza</b> en el centro. Instala el portafiltro, pulsa ${K("clean")} y luego el dial central. Al final lava portafiltro y bandeja.</p>
+      <h3>descale — ≈ 90 minutos</h3><p>Cuando se ilumina ${K("descale")}: bandeja vacía. Disuelve el polvo antical Ninja en 1 L de agua en el depósito (o 500 ml de vinagre blanco + agua hasta la línea <b>Descale</b>). Canasta Doble en el portafiltro, portafiltro puesto, jarra en su plataforma con la varilla dentro y un recipiente de 500 ml debajo. Pulsa ${K("descale")} y luego el dial central.</p>
+      <p>Al terminar: lava portafiltro, bandeja y jarra; llena el depósito con agua limpia; corre un café <b>classic 12 oz</b> para enjuagar y luego ${K("purge")} sin la jarra.</p>
       <h3>Filtro de agua</h3><p>Cámbialo cada 2 meses (remojo 5 min y enjuague antes de instalarlo).</p></div>`,
   problemas: () => `
     <div class="box"><h2>¿Cómo sale tu espresso?</h2>
@@ -650,28 +650,28 @@ const PAGES = {
       <tr><td>Sabor</td><td>Ácido, aguado</td><td>Dulce, redondo</td><td>Amargo, quemado</td></tr>
       <tr><td>Causa</td><td>Molienda gruesa o compactación suave</td><td>—</td><td>Molienda fina o compactación muy fuerte</td></tr></table>
       <div class="note tip"><b>Qué hacer (sin pelear con la máquina)</b>Deja terminar la bebida y en la siguiente <b>iguala current con recommended</b>: Barista Assist ajusta la recomendación según cómo salió la anterior. Con granos nuevos tarda 2–3 bebidas en dar con el punto. Compacta firme, sin pasar de ≈15 kg.</div>
-      <p><b>Café filtrado amargo</b> → sube un poco el número de molienda (más grueso). <b>Ácido</b> → bájalo (más fino). También puedes bajar o subir ${K("BREW TEMP")}.</p></div>
+      <p><b>Café filtrado amargo</b> → sube un poco el número de molienda (más grueso). <b>Ácido</b> → bájalo (más fino). También puedes bajar o subir ${K("brew temp")}.</p></div>
     <div class="box"><h2>Avisos del panel</h2><table><tr><th>Aviso</th><th>Qué hacer</th></tr>
-      <tr><td><b>ADD WATER</b></td><td>Llena el depósito (agua fría o ambiente) o vuelve a asentarlo; luego START BREW.</td></tr>
+      <tr><td><b>ADD WATER</b></td><td>Llena el depósito (agua fría o ambiente) o vuelve a asentarlo; luego start brew.</td></tr>
       <tr><td><b>ADD BEANS</b></td><td>Agrega granos. Si hay granos, desenchufa y empújalos suavemente hacia las muelas.</td></tr>
       <tr><td><b>INSTALL PORTAFILTER</b></td><td>Portafiltro nivelado y hasta el fondo en el soporte de molienda; limpia el soporte con el cepillo.</td></tr>
       <tr><td><b>INSTALL FUNNEL</b></td><td>Pon el embudo alineando las muescas.</td></tr>
       <tr><td><b>INSTALL HOPPER</b></td><td>Bloquea la tolva girando la manija a la derecha.</td></tr>
       <tr><td><b>INSTALL JUG</b></td><td>Jarra sobre la plataforma; base y plataforma secas.</td></tr>
-      <tr><td><b>PURGE</b></td><td>Baja la varilla o pulsa PURGE.</td></tr>
-      <tr><td><b>RINSE</b></td><td>Bebida fría tras una caliente: sin portafiltro, taza ≥355 ml bajo el cabezal y START BREW.</td></tr>
-      <tr><td><b>CLEAN / DESCALE</b></td><td>Toca el ciclo: ver <a href="#/limpieza">Limpieza</a>.</td></tr>
+      <tr><td><b>PURGE</b></td><td>Baja la varilla o pulsa purge.</td></tr>
+      <tr><td><b>RINSE</b></td><td>Bebida fría tras una caliente: sin portafiltro, taza ≥355 ml bajo el cabezal y start brew.</td></tr>
+      <tr><td><b>clean / descale</b> (se iluminan)</td><td>Toca el ciclo: ver <a href="#/limpieza">Limpieza</a>.</td></tr>
       <tr><td><b>Er + número</b></td><td>Contacta el servicio técnico de Ninja.</td></tr></table></div>
     <div class="box"><h2>Otros casos</h2>
       <p><b>No arranca la espuma:</b> espera a que caliente; revisa agua, que la varilla esté dentro de la jarra y que haya leche al menos hasta MIN.</p>
-      <p><b>Café poco caliente:</b> entibia la taza, sube ${K("BREW TEMP")} o descalcifica.</p>
+      <p><b>Café poco caliente:</b> entibia la taza, sube ${K("brew temp")} o descalcifica.</p>
       <p><b>Sale café por el borde del portafiltro:</b> limpia el borde de la canasta y bloquéalo bien (punto naranja con la flecha).</p>
       <p><b>La bandeja se llena rápido:</b> es normal; la máquina descarga agua al extraer y al purgar la varilla.</p></div>`,
   fuentes: () => `
     <div class="box"><h2>Fuentes y revisión</h2>
       <p>Revisado el <b>27 de noviembre de 2026</b> contra:</p>
       <ul>
-        <li>La foto del panel de tu ES601: programas, SIZE en onzas, BREW TEMP y estilos de espuma.</li>
+        <li>La foto del panel de tu ES601: programas, size en onzas, brew temp y estilos de espuma.</li>
         <li><a href="https://www.appliancesonline.com.au/ak/4/f/c/b/4fcb79f3b4bb496e1debc23478839c91030268f4_ES601ANZ_IB_MP_Mv8_LR.pdf" rel="noopener">Ninja Luxe Café ES601ANZ — Owner's Guide (PDF)</a>: canastas, dosis, compactado, espuma, limpieza, avisos.</li>
         <li><a href="https://m.media-amazon.com/images/I/C1Cqij51PsL.pdf" rel="noopener">Gama ES600EU — Guía del usuario en español (PDF)</a></li>
         <li><a href="https://www.sharkninja.com/ninja-luxe-cafe-premier/ES601.html" rel="noopener">Página oficial del producto ES601 (SharkNinja)</a></li>
