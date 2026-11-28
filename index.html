@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1c1410">
+<title>Home Coffee Bar · Ninja Luxe Café ES601</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1410'/%3E%3Cpath d='M16 26h26v12a11 11 0 0 1-11 11h-4a11 11 0 0 1-11-11z' fill='%23e9d8bd'/%3E%3Cpath d='M42 30h4a5 5 0 0 1 0 10h-4' stroke='%23e9d8bd' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6efe4; --bg2:#efe4d3; --card:#fffaf2; --ink:#2a1d15; --ink2:#6b5444; --line:#e2d3bd;
+  --accent:#8a4b22; --accent-ink:#fff; --chip:#eadcc6; --ok:#2f6b3a; --warn:#9a3412; --warn-bg:#fdebdd;
+  --tip-bg:#eef3e6; --shadow:0 1px 2px rgba(60,35,15,.08),0 6px 20px rgba(60,35,15,.08);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#17110d; --bg2:#211812; --card:#251b15; --ink:#f3e8d8; --ink2:#bfa98f; --line:#3a2c22;
+  --accent:#d9a066; --accent-ink:#1c1410; --chip:#33261d; --ok:#8fcf98; --warn:#f6a877; --warn-bg:#3a2216;
+  --tip-bg:#1f2a1c; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);min-height:100vh}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+h1[tabindex]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:56px;padding-bottom:0}
+.brand{font:600 15px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);
+  text-decoration:none;flex:1}
+.brand b{color:var(--ink)}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:22px;height:22px}
+.back{display:none}
+body.in-detail .back{display:grid}
+
+/* hero */
+.hero{margin:18px 0 8px;border-radius:22px;overflow:hidden;min-height:250px;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(20,12,8,.05) 20%,rgba(20,12,8,.85)),url(images/hero.jpg) center/cover,#3b2618;
+  color:#f6ead7;position:relative;box-shadow:var(--shadow)}
+.hero-in{display:grid;gap:6px;padding:22px 20px 22px;width:100%}
+.hero h1{font:600 clamp(30px,8vw,44px)/1.05 var(--serif);margin:0}
+.hero p{margin:0;color:#e3cfb3;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+@media (min-width:720px){.hero{min-height:340px}.hero-in{padding:32px}}
+
+/* search + filters */
+.tools{display:flex;flex-direction:column;gap:12px;margin:18px 0 14px}
+.search{position:relative}
+.search input{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);padding:0 16px 0 46px;font-size:17px;box-shadow:var(--shadow)}
+.search svg{position:absolute;left:15px;top:15px;width:22px;height:22px;color:var(--ink2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;
+  font-weight:600;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (max-width:340px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s ease}
+.card:active{transform:scale(.98)}
+.card .art{aspect-ratio:1/1;display:grid;place-items:center}
+.card .art svg{width:78%;height:78%}
+.art{overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.card .meta{padding:10px 12px 14px}
+.card h3{margin:0;font:600 18px/1.2 var(--serif)}
+.card p{margin:3px 0 0;color:var(--ink2);font-size:14px;line-height:1.35}
+.card .tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--ink2)}
+.grid-title{grid-column:1/-1;margin:14px 0 0}
+.card .art{background:var(--chip)}
+.empty{padding:30px;text-align:center;color:var(--ink2)}
+
+.section-title{font:600 22px/1.2 var(--serif);margin:28px 0 12px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (min-width:720px){.links{grid-template-columns:repeat(4,1fr)}}
+.link-card{display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 14px;border-radius:16px;background:var(--card);
+  border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+.link-card span.ico{font-size:22px}
+
+/* detail */
+.detail{display:none}
+body.in-detail .home{display:none}
+body.in-detail .detail{display:block}
+.d-hero{margin:18px 0 0;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;
+  padding:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.d-hero .art{border-radius:16px;aspect-ratio:1/1;display:grid;place-items:center}
+.d-hero .art svg{width:86%;height:86%}
+.d-hero h1{margin:0;font:600 clamp(26px,7vw,38px)/1.1 var(--serif)}
+.d-hero p{margin:6px 0 0;color:var(--ink2);font-size:15px}
+@media (min-width:720px){.d-hero{grid-template-columns:200px 1fr;padding:20px}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+@media (min-width:720px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fact small{display:block;color:var(--ink2);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.fact strong{display:block;font-size:15px;line-height:1.3;margin-top:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.box h2{margin:0 0 10px;font:600 20px/1.2 var(--serif)}
+.box h3{margin:16px 0 6px;font-size:16px}
+.ing{list-style:none;margin:0;padding:0}
+.ing li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ing li:last-child{border-bottom:0}
+.ing li span:last-child{font-weight:700;text-align:right;white-space:nowrap}
+.btnseq{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.k{display:inline-flex;align-items:center;min-height:30px;padding:2px 10px;border-radius:8px;background:var(--ink);color:var(--bg);
+  font:700 13px/1.2 var(--sans);letter-spacing:.04em;white-space:nowrap}
+.k.d{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.arrow{color:var(--ink2)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;margin:0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps label{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;cursor:pointer;align-items:start}
+.steps input{appearance:none;-webkit-appearance:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--accent);margin:0;
+  display:grid;place-items:center;cursor:pointer;background:var(--card)}
+.steps input::before{content:counter(s);font:700 14px/1 var(--sans);color:var(--accent)}
+.steps input:checked{background:var(--ok);border-color:var(--ok)}
+.steps input:checked::before{content:"✓";color:#fff}
+.steps input:checked + span{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--ink2)}
+.steps .phase{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1px}
+.progress{height:8px;border-radius:999px;background:var(--chip);overflow:hidden;margin:4px 0 12px}
+.progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.note{border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15px}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+.note.tip{background:var(--tip-bg)}
+.note b{display:block;margin-bottom:2px}
+.muted{color:var(--ink2);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.panel svg{width:100%;height:auto;display:block}
+.ctl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ctl:last-child{border-bottom:0}
+.ctl .n{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+.ctl strong{font-size:15px}
+.ctl span{color:var(--ink2);font-size:15px}
+.related{display:flex;gap:8px;flex-wrap:wrap}
+.related a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+footer{margin-top:28px;color:var(--ink2);font-size:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.top,.tools,.links{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="icon-btn back" type="button" id="backBtn" aria-label="Volver al inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <a class="brand" href="#/"><b>Home</b> Coffee Bar</a>
+    <button class="icon-btn" type="button" id="themeBtn" aria-label="Cambiar modo claro u oscuro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="home" aria-labelledby="t-home">
+    <div class="hero">
+      <div class="hero-in">
+        <div class="txt">
+          <p>Ninja Luxe Café · ES601</p>
+          <h1 id="t-home">Tu café,<br>paso a paso.</h1>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr" for="q">Buscar bebida</label>
+        <input id="q" type="search" placeholder="Buscar bebida…" autocomplete="off">
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar bebidas">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">Todas</button>
+        <button class="chip" type="button" data-f="negro" aria-pressed="false">Negros</button>
+        <button class="chip" type="button" data-f="leche" aria-pressed="false">Con leche</button>
+        <button class="chip" type="button" data-f="especial" aria-pressed="false">Especiales</button>
+        <button class="chip" type="button" data-f="fria" aria-pressed="false">Frías</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No encontré esa bebida.</p>
+
+    <h2 class="section-title">Antes de empezar</h2>
+    <nav class="links" aria-label="Guías">
+      <a class="link-card" href="#/flujo"><span class="ico" aria-hidden="true">☕</span>El flujo básico</a>
+      <a class="link-card" href="#/botones"><span class="ico" aria-hidden="true">🎛️</span>Guía de botones</a>
+      <a class="link-card" href="#/limpieza"><span class="ico" aria-hidden="true">🧽</span>Limpieza</a>
+      <a class="link-card" href="#/problemas"><span class="ico" aria-hidden="true">🛠️</span>Problemas y avisos</a>
+    </nav>
+    <footer>
+      32 bebidas · panel de tu ES601 + manuales oficiales Ninja · revisado el 27-11-2026 · <a href="#/fuentes">Fuentes</a>
+    </footer>
+  </section>
+
+  <section class="detail" id="detail" aria-live="polite"></section>
+</main>
+
+<script>
+"use strict";
+
+/* ==========================================================================
+   Controls follow the ES601 panel (US-style unit): espresso / quad / cold-pressed,
+   classic / rich / over ice / cold brew, SIZE 6-18 oz, BREW TEMP, 4 froth styles,
+   DAIRY / PLANT-BASED. No HOT WATER and no STRENGTH button on this panel.
+   ========================================================================== */
+
+const K = (t) => `<span class='k'>${t}</span>`;
+const DIAL = (t) => `<span class='k d'>${t}</span>`;
+const OZ = {6: 175, 8: 235, 10: 295, 12: 355, 14: 415, 16: 475, 18: 530};
+const join = (...a) => a.flat();
+
+/* ---------- Shared step blocks ---------- */
+const S = {
+  prep: [
+    ["Preparar", "Llena el depósito con agua <b>filtrada, fría o a temperatura ambiente</b> (nunca caliente) sin pasar MAX. Revisa que haya granos en la tolva."],
+    ["Preparar", `Pulsa ${K("POWER")}. Pon tu taza sobre la máquina para entibiarla.`],
+  ],
+  basket: (b) => [["Canasta", b === "Luxe"
+    ? "Cambia a la <b>canasta Luxe</b> (la grande): alinea la pestaña grande con la del portafiltro y presiona firme."
+    : "Usa la <b>canasta Doble</b> (la que viene puesta): alinea la pestaña grande con la del portafiltro y presiona firme."]],
+  grind: (prog, extra = "") => [
+    ["Moler", "Pon el <b>embudo</b> sobre el portafiltro alineando las muescas y empuja hasta que encaje."],
+    ["Moler", "Mete el portafiltro con el embudo en el <b>soporte de molienda</b>, nivelado y hasta el fondo, y <b>suéltalo</b>: la máquina lo pesa y enciende las opciones que sirven con esa canasta."],
+    ["Moler", `Gira el ${DIAL("dial START BREW")} hasta <b>${prog}</b>.${extra}`],
+    ["Moler", "Gira el <b>dial de molienda</b> (costado izquierdo) hasta que <b>current</b> sea igual a <b>recommended</b> en la pantalla."],
+    ["Moler", `Pulsa ${K("START GRIND")}. Pita al empezar y al terminar.`],
+  ],
+  temp: [["Opcional", `${K("BREW TEMP")} cambia la temperatura (3 puntos: baja · media · alta). Tueste oscuro: baja o media. Tueste medio/claro: media o alta.`]],
+  tamp: [
+    ["Compactar", "En la pantalla parpadea <b>TAMP</b>. Saca el portafiltro <b>sin quitar el embudo</b> y apóyalo en una superficie firme (con un trapo si es madera)."],
+    ["Compactar", "Mete el <b>compactador</b> (Assisted Tamper) en el embudo y presiona hasta que toque el embudo."],
+    ["Compactar", "Retira compactador y embudo y guárdalos en su lugar, a la izquierda de la máquina."],
+  ],
+  tampQuad: [
+    ["Compactar", "En la pantalla parpadea <b>TAMP</b>. Saca el portafiltro <b>con el embudo puesto</b> y apóyalo en una superficie firme."],
+    ["Compactar", "Compacta con el <b>compactador</b> dentro del embudo hasta que toque el embudo."],
+    ["Compactar", "<b>Quad lleva doble compactado:</b> quita el embudo y compacta otra vez directo sobre el café."],
+    ["Compactar", "Guarda compactador y embudo."],
+  ],
+  level: (oz) => oz >= 16
+    ? [["Compactar", `En ${oz} oz <b>sí se compacta</b>: con el embudo puesto, usa el compactador hasta que toque el embudo. Luego retira embudo y compactador.`]]
+    : [["Nivelar", `En ${oz} oz <b>no se compacta</b>: solo sacude suavemente el portafiltro para nivelar el café y quita el embudo.`]],
+  lock: [["Instalar", "Pon el portafiltro en el cabezal: <b>punto naranja con punto naranja</b> y gíralo hasta que quede en la <b>flecha de bloqueo</b>."]],
+  brew: (cup) => [["Extraer", `Pon ${cup} debajo y pulsa ${K("START BREW")}. La barra avanza y pita al terminar.`]],
+  milk: (style, ml, type = "DAIRY") => [
+    ["Leche", `Llena la jarra con <b>${ml}</b> de leche <b>fría</b>, siempre entre <b>MIN y MAX</b>. Revisa que tenga el batidor puesto.`],
+    ["Leche", "Seca la base de la jarra, ponla en su plataforma y baja la varilla dentro de la jarra."],
+    ["Leche", `Gira el ${DIAL("dial de espuma")} a <b>${style}</b>. Con ${K("MILK TYPE")} elige <b>${type}</b>. Pulsa ${K("START FROTH")} y espera el pitido.`],
+    ["Leche", "Retira la jarra, limpia la varilla con un paño húmedo y bájala a su posición: purga sola."],
+  ],
+  tapSwirl: [["Leche", "Golpea suave la jarra contra la mesa y hazla girar para quitar burbujas grandes."]],
+  clean: [["Limpiar", "Bota el café usado golpeando la canasta sobre la basura. Enjuaga canasta y portafiltro y sécalos."]],
+};
+
+/* Base flows */
+const espresso = (cup, prog = "espresso") => join(S.prep, S.basket("Doble"), S.grind(prog), prog === "espresso" ? S.temp : [], S.tamp, S.lock, S.brew(cup));
+const quad = (cup, prog = "quad") => join(S.prep, S.basket("Luxe"), S.grind(prog), S.temp, S.tampQuad, S.lock, S.brew(cup));
+const coffee = (prog, oz, cup, before = [], temp = true) => join(S.prep, S.basket("Luxe"),
+  S.grind(prog, ` Pulsa ${K("SIZE")} hasta <b>${oz} oz</b> (≈${OZ[oz]} ml).`), temp ? S.temp : [], S.level(oz), S.lock, before, S.brew(cup));
+
+const TIP_QUEUE = `<b>Ahorra tiempo:</b> mientras sale el café, elige estilo y ${K("MILK TYPE")} y pulsa ${K("START FROTH")}: la espuma arranca sola al terminar el café.`;
+const TIP_SHOT = "Buen espresso: sale lento y parejo, color caramelo, en <b>28–38 segundos</b>. Si sale muy rápido o muy lento, mira <a href='#/problemas'>Problemas</a>.";
+const TIP_COLD_TEMP = "BREW TEMP no aplica a Over Ice, Cold Brew ni Cold-Pressed.";
+const TIP_ICE_FIRST = "Llena el vaso de hielo <b>antes</b> de pulsar START BREW: el programa cuenta con ese hielo.";
+
+/* ---------- Recipes ---------- */
+const CATS = [["negro", "Cafés negros"], ["leche", "Cafés con leche"], ["especial", "Especiales"], ["fria", "Bebidas frías"]];
+const R = [
+  /* --- Cafés negros --- */
+  {id: "espresso", cat: "negro", name: "Espresso doble", short: "Intenso, con crema dorada", time: "3 min",
+    desc: "La base de casi todo. Con la canasta Doble, el programa espresso muele 18 g y sirve ≈45 ml.",
+    cup: "Taza de espresso (60–90 ml)", basket: "Doble", program: "espresso", tamp: "Sí", milk: "—",
+    ing: [["Café en grano", "18 g (lo pesa la máquina)"], ["Resultado", "≈ 45 ml"]],
+    buttons: ["POWER", "dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    steps: () => join(espresso("la taza de espresso"), S.clean), tips: [TIP_SHOT]},
+  {id: "espresso-quad", cat: "negro", name: "Espresso Quad", short: "Cuatro shots, para compartir o muy cargado", time: "4 min",
+    desc: "Con la canasta Luxe el programa <b>quad</b> muele 40 g y sirve ≈90–100 ml. Sirve para dos espressos dobles o una base fuerte.",
+    cup: "Taza de 150 ml o dos tazas", basket: "Luxe", program: "quad", tamp: "Sí (dos veces)", milk: "—",
+    ing: [["Café en grano", "40 g"], ["Resultado", "≈ 90–100 ml"]],
+    buttons: ["dial: quad", "START GRIND", "TAMP ×2", "START BREW"],
+    steps: () => join(quad("la taza"), S.clean),
+    tips: ["Es normal que quede algo de agua sobre la pastilla de café después de un quad."]},
+  {id: "americano", cat: "negro", name: "Americano", short: "Espresso alargado con agua caliente", time: "4 min",
+    desc: "Tu ES601 <b>no tiene salida de agua caliente</b>: calienta el agua en un hervidor y añade el espresso encima para conservar la crema.",
+    cup: "Taza de 250–300 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "—",
+    ing: [["Café en grano", "18 g → 45 ml"], ["Agua caliente (hervidor, ≈90 °C)", "100–150 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    steps: () => join([["Agua", "Calienta el agua en un hervidor y sirve <b>100–150 ml</b> en la taza (deja reposar 30 s si hirvió)."]], espresso("la taza con el agua"), S.clean),
+    tips: ["Agua primero, café después: así la crema queda encima."]},
+  {id: "cafe-clasico", cat: "negro", name: "Café Classic", short: "Café filtrado balanceado", time: "4 min",
+    desc: "El modo coffee de la máquina, como un tinto de cafetera pero molido al momento. Programa <b>classic</b> con la canasta Luxe.",
+    cup: "Mug de 300–400 ml", basket: "Luxe", program: "classic + SIZE", tamp: "Solo en 16 y 18 oz", milk: "Opcional",
+    ing: [["Café en grano", "lo dosifica la máquina"], ["Tamaño sugerido", "10–12 oz (≈295–355 ml)"]],
+    buttons: ["dial: classic", "SIZE: 10–12 oz", "START GRIND", "START BREW"],
+    steps: () => join(coffee("classic", 12, "el mug"), S.clean),
+    tips: ["Tamaños: 6 · 8 · 10 · 12 · 14 · 16 · 18 oz (≈175 a 530 ml)."]},
+  {id: "cafe-rich", cat: "negro", name: "Café Rich", short: "Filtrado más concentrado", time: "4 min",
+    desc: "Igual que classic pero más intenso. Es la mejor base para <a href='#/cafe-con-leche'>café con leche</a>.",
+    cup: "Mug de 300 ml", basket: "Luxe", program: "rich + SIZE", tamp: "Solo en 16 y 18 oz", milk: "Opcional",
+    ing: [["Café en grano", "lo dosifica la máquina"], ["Tamaño sugerido", "8–10 oz (≈235–295 ml)"]],
+    buttons: ["dial: rich", "SIZE: 8–10 oz", "START GRIND", "START BREW"],
+    steps: () => join(coffee("rich", 10, "el mug"), S.clean), tips: []},
+
+  /* --- Cafés con leche --- */
+  {id: "cappuccino", cat: "leche", name: "Cappuccino", short: "Espuma gruesa y esponjosa", time: "5 min",
+    desc: "Espresso doble con leche y una capa alta de espuma: estilo <b>Thick Froth</b>.",
+    cup: "Taza de 180–220 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thick Froth",
+    ing: [["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 150 ml"], ["Cacao o canela", "opcional"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thick Froth", "MILK TYPE: DAIRY", "START FROTH"],
+    steps: () => join(espresso("la taza"), S.milk("Thick Froth", "≈ 150 ml"), S.tapSwirl, [["Servir", "Vierte la leche sobre el espresso; la espuma cae al final. Cacao encima si quieres."]], S.clean),
+    tips: [TIP_QUEUE]},
+  {id: "latte", cat: "leche", name: "Latte", short: "Suave, con espuma fina", time: "5 min",
+    desc: "Más leche y una capa delgada y sedosa: estilo <b>Thin Froth</b>.",
+    cup: "Vaso o taza de 300–350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
+    ing: [["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 200 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    steps: () => join(espresso("el vaso"), S.milk("Thin Froth", "≈ 200 ml"), S.tapSwirl, [["Servir", "Vierte la leche sobre el espresso en un hilo constante."]], S.clean),
+    tips: [TIP_QUEUE]},
+  {id: "flat-white", cat: "leche", name: "Flat White", short: "Más café, menos leche", time: "5 min",
+    desc: "Taza más pequeña que el latte; el café se siente más.",
+    cup: "Taza de 160–180 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
+    ing: [["Café en grano", "18 g → 45 ml"], ["Leche servida", "≈ 120 ml"], ["Leche en la jarra", "≈ 150 ml (o hasta MIN)"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    steps: () => join(espresso("la taza"), S.milk("Thin Froth", "≈ 150 ml"), S.tapSwirl, [["Servir", "Sirve ≈120 ml: la espuma debe quedar como una capa delgada."]], S.clean),
+    tips: ["Pon en la jarra un poco más de lo que sirves: necesita al menos la línea MIN para espumar."]},
+  {id: "cortado", cat: "leche", name: "Cortado", short: "Espresso con un poco de leche caliente", time: "5 min",
+    desc: "Mitad espresso, mitad leche caliente casi sin espuma: estilo <b>Steamed Milk</b>.",
+    cup: "Vaso pequeño o taza de 120 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Steamed Milk",
+    ing: [["Café en grano", "18 g → 45 ml"], ["Leche servida", "45–60 ml"], ["Leche en la jarra", "hasta la línea MIN (sobra)"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Steamed Milk", "START FROTH"],
+    steps: () => join(espresso("el vaso"), S.milk("Steamed Milk", "leche hasta la línea MIN"), [["Servir", "Sirve solo <b>45–60 ml</b> de leche sobre el espresso. Guarda o toma el resto."]], S.clean),
+    tips: ["La jarra no espuma por debajo de MIN; por eso sobra leche en bebidas pequeñas."]},
+  {id: "latte-macchiato", cat: "leche", name: "Latte Macchiato", short: "Leche primero, café encima", time: "6 min",
+    desc: "Vaso alto con leche espumada y el espresso vertido encima para formar capas.",
+    cup: "Vaso alto de vidrio de 300–350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thick Froth",
+    ing: [["Leche entera fría", "≈ 200 ml"], ["Café en grano", "18 g → 45 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)", "espuma: Thick Froth", "START FROTH"],
+    steps: () => join(espresso("una tacita aparte"), S.milk("Thick Froth", "≈ 200 ml"),
+      [["Servir", "Pasa la leche espumada al vaso alto y espera 20–30 s."], ["Servir", "Vierte el espresso despacio por el centro: se forman las capas."]], S.clean),
+    tips: []},
+  {id: "espresso-macchiato", cat: "leche", name: "Espresso Macchiato", short: "Espresso “manchado” con espuma", time: "5 min",
+    desc: "Espresso doble con una o dos cucharadas de espuma encima.",
+    cup: "Taza de espresso (90 ml)", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thick Froth",
+    ing: [["Café en grano", "18 g → 45 ml"], ["Espuma", "1–2 cucharadas"], ["Leche en la jarra", "hasta la línea MIN (sobra)"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thick Froth", "START FROTH"],
+    steps: () => join(espresso("la taza"), S.milk("Thick Froth", "leche hasta la línea MIN"), [["Servir", "Con una cuchara pon <b>1–2 cucharadas de espuma</b> sobre el espresso."]], S.clean),
+    tips: ["La leche que sobra te sirve para un cortado o para el café de otra persona."]},
+  {id: "cafe-con-leche", cat: "leche", name: "Café con leche", short: "Café Rich + leche caliente", time: "5 min",
+    desc: "El de toda la vida: café filtrado <b>rich</b> con leche caliente sin espuma (<b>Steamed Milk</b>).",
+    cup: "Mug de 350–400 ml", basket: "Luxe", program: "rich 8 oz", tamp: "No (8 oz)", milk: "Entera · Steamed Milk",
+    ing: [["Café en grano", "lo dosifica la máquina"], ["Café rich", "8 oz (≈235 ml)"], ["Leche entera fría", "100–120 ml"]],
+    buttons: ["dial: rich", "SIZE: 8 oz", "START GRIND", "START BREW", "espuma: Steamed Milk", "START FROTH"],
+    steps: () => join(coffee("rich", 8, "el mug"), S.milk("Steamed Milk", "100–120 ml"), [["Servir", "Agrega la leche caliente al café. Azúcar al gusto."]], S.clean),
+    tips: [TIP_QUEUE]},
+
+  /* --- Especiales --- */
+  {id: "mocaccino", cat: "especial", name: "Mocaccino", short: "Chocolate + espresso + leche", time: "6 min",
+    desc: "El chocolate va <b>en la taza</b>, nunca en la máquina ni en la jarra.",
+    cup: "Taza o vaso de 300 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
+    ing: [["Chocolate en polvo o salsa", "15–20 g"], ["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "150–180 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    steps: () => join([["Taza", "Pon el chocolate en el fondo de la taza."]], espresso("la taza con el chocolate"), [["Taza", "Revuelve hasta disolver el chocolate."]],
+      S.milk("Thin Froth", "150–180 ml"), [["Servir", "Vierte la leche. Cacao encima, opcional."]], S.clean), tips: []},
+  {id: "caramel-latte", cat: "especial", name: "Caramel Latte", short: "Latte con caramelo", time: "5 min",
+    desc: "Latte con sirope o salsa de caramelo mezclado con el espresso.",
+    cup: "Vaso o taza de 350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
+    ing: [["Caramelo (sirope o salsa)", "15–20 ml"], ["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 200 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    steps: () => join([["Taza", "Pon el caramelo en el vaso."]], espresso("el vaso"), [["Taza", "Mezcla el espresso con el caramelo."]], S.milk("Thin Froth", "≈ 200 ml"), [["Servir", "Vierte la leche."]], S.clean), tips: []},
+  {id: "vanilla-latte", cat: "especial", name: "Vanilla Latte", short: "Latte con vainilla", time: "5 min",
+    desc: "Latte con sirope de vainilla.",
+    cup: "Vaso o taza de 350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
+    ing: [["Sirope de vainilla", "10–15 ml"], ["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 200 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    steps: () => join([["Taza", "Pon el sirope de vainilla en el vaso."]], espresso("el vaso"), S.milk("Thin Froth", "≈ 200 ml"), [["Servir", "Vierte la leche y revuelve suave."]], S.clean), tips: []},
+  {id: "caramel-macchiato", cat: "especial", name: "Caramel Macchiato", short: "Vainilla, leche, espresso y caramelo encima", time: "6 min",
+    desc: "Por capas: vainilla y leche abajo, espresso encima y un hilo de caramelo al final.",
+    cup: "Vaso de vidrio de 350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
+    ing: [["Sirope de vainilla", "10 ml"], ["Leche entera fría", "≈ 200 ml"], ["Café en grano", "18 g → 45 ml"], ["Salsa de caramelo", "10–15 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)", "espuma: Thin Froth", "START FROTH"],
+    steps: () => join([["Taza", "Pon la vainilla en el vaso."]], espresso("una tacita aparte"), S.milk("Thin Froth", "≈ 200 ml"),
+      [["Servir", "Vierte la leche en el vaso con la vainilla."], ["Servir", "Echa el espresso despacio por el centro."], ["Servir", "Termina con un hilo de caramelo en cuadrícula."]], S.clean), tips: []},
+  {id: "honey-latte", cat: "especial", name: "Honey Latte", short: "Latte endulzado con miel", time: "5 min",
+    desc: "La miel se disuelve mejor en el espresso caliente, antes de la leche.",
+    cup: "Taza de 300–350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
+    ing: [["Miel", "10–15 g (1 cucharada)"], ["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 200 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    steps: () => join([["Taza", "Pon la miel en la taza."]], espresso("la taza con la miel"), [["Taza", "Revuelve hasta disolver la miel."]], S.milk("Thin Froth", "≈ 200 ml"), [["Servir", "Vierte la leche."]], S.clean), tips: []},
+  {id: "latte-canela", cat: "especial", name: "Latte de canela", short: "Latte con canela", time: "5 min",
+    desc: "Canela mezclada con el espresso y un poco más espolvoreada encima.",
+    cup: "Taza de 300–350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Entera · Thin Froth",
+    ing: [["Canela en polvo", "¼ cucharadita + una pizca"], ["Azúcar o panela (opcional)", "al gusto"], ["Café en grano", "18 g → 45 ml"], ["Leche entera fría", "≈ 200 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW", "espuma: Thin Froth", "START FROTH"],
+    steps: () => join([["Taza", "Pon la canela (y el azúcar si quieres) en la taza."]], espresso("la taza"), [["Taza", "Revuelve bien."]], S.milk("Thin Froth", "≈ 200 ml"), [["Servir", "Vierte la leche y espolvorea canela encima."]], S.clean),
+    tips: ["Nunca pongas canela en la jarra ni en la tolva: solo en la taza."]},
+  {id: "chocolate-caliente", cat: "especial", name: "Chocolate caliente", short: "Sin café: leche + chocolate", time: "3 min",
+    desc: "Solo usa el espumador. El chocolate va en la taza, nunca en la jarra.",
+    cup: "Mug de 300 ml", basket: "—", program: "Solo espuma", tamp: "—", milk: "Entera · Steamed Milk o Thin Froth",
+    ing: [["Chocolate en polvo o rallado", "20–30 g"], ["Leche entera fría", "200–250 ml"]],
+    buttons: ["POWER", "espuma: Steamed Milk", "MILK TYPE: DAIRY", "START FROTH"],
+    steps: () => join(S.prep, [["Taza", "Pon el chocolate en el mug con un chorrito de agua caliente o leche y haz una pasta."]],
+      S.milk("Steamed Milk (o Thin Froth si lo quieres espumoso)", "200–250 ml"), [["Servir", "Vierte la leche sobre la pasta de chocolate revolviendo."]]),
+    tips: ["Para un mocaccino, agrega un espresso: mira <a href='#/mocaccino'>Mocaccino</a>."]},
+  {id: "affogato", cat: "especial", name: "Affogato", short: "Helado “ahogado” en espresso", time: "3 min",
+    desc: "Una bola de helado de vainilla con un espresso doble recién hecho encima. Se come de inmediato.",
+    cup: "Copa o taza ancha de 150 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "—",
+    ing: [["Helado de vainilla", "1 bola (60–80 g)"], ["Café en grano", "18 g → 45 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    steps: () => join(espresso("una tacita aparte"), [["Servir", "Saca la bola de helado justo cuando el café termine."], ["Servir", "Vierte el espresso caliente sobre el helado y sirve ya."]], S.clean),
+    tips: ["Extrae en tacita aparte: si el helado espera bajo la máquina, se derrite antes."]},
+
+  /* --- Bebidas frías --- */
+  {id: "iced-latte", cat: "fria", name: "Iced Latte", short: "Espresso + leche fría + hielo", time: "4 min",
+    desc: "Espresso doble caliente sobre hielo y leche fría. Si lo prefieres más suave, mira <a href='#/cold-pressed-latte'>Cold-Pressed Latte</a>.",
+    cup: "Vaso alto de 400 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Fría (sin espumar)",
+    ing: [["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml"], ["Café en grano", "18 g → 45 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    steps: () => join([["Vaso", "Llena el vaso de hielo y agrega la leche fría."]], espresso("el vaso"), [["Servir", "Revuelve y sirve."]], S.clean),
+    tips: ["Opcional: corona con <b>Cold Foam</b> (dial de espuma en el copo de nieve)."]},
+  {id: "iced-americano", cat: "fria", name: "Iced Americano", short: "Espresso + agua fría + hielo", time: "4 min",
+    desc: "Espresso doble sobre agua fría y hielo.",
+    cup: "Vaso alto de 350 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "—",
+    ing: [["Hielo", "vaso lleno"], ["Agua fría filtrada", "≈ 120 ml"], ["Café en grano", "18 g → 45 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    steps: () => join([["Vaso", "Llena el vaso de hielo y agrega ≈120 ml de agua fría."]], espresso("el vaso"), S.clean),
+    tips: ["Versión más suave: usa el programa <b>cold-pressed</b> en vez de espresso."]},
+  {id: "cold-brew", cat: "fria", name: "Cold Brew", short: "Programa propio, sobre hielo", time: "6–8 min",
+    desc: "Programa <b>cold brew</b> del modo coffee con la canasta Luxe. Es la versión rápida de la máquina, no un cold brew de 12 horas.",
+    cup: "Vaso grande con hielo", basket: "Luxe", program: "cold brew + SIZE", tamp: "Solo en 16 y 18 oz", milk: "—",
+    ing: [["Hielo", "vaso lleno, ANTES de preparar"], ["Café en grano", "lo dosifica la máquina"], ["Tamaño sugerido", "10–12 oz"]],
+    buttons: ["dial: cold brew", "SIZE", "START GRIND", "START BREW"],
+    steps: () => join(coffee("cold brew", 12, "el vaso lleno de hielo", [["Vaso", "Llena el vaso <b>de hielo</b>."]], false), S.clean),
+    tips: [TIP_ICE_FIRST, TIP_COLD_TEMP]},
+  {id: "cold-brew-leche", cat: "fria", name: "Cold Brew con leche", short: "Cold brew + leche o espuma fría", time: "7 min",
+    desc: "Cold brew de la máquina con un chorro de leche fría o, mejor, una capa de <b>Cold Foam</b>.",
+    cup: "Vaso de 400 ml", basket: "Luxe", program: "cold brew 10 oz", tamp: "No (10 oz)", milk: "Fría · Cold Foam",
+    ing: [["Hielo", "vaso lleno, antes"], ["Cold brew", "10 oz (≈295 ml)"], ["Leche fría", "60–100 ml"]],
+    buttons: ["dial: cold brew", "SIZE: 10 oz", "START GRIND", "START BREW", "espuma: Cold Foam", "START FROTH"],
+    steps: () => join(coffee("cold brew", 10, "el vaso lleno de hielo", [["Vaso", "Llena el vaso <b>de hielo</b>."]], false),
+      S.milk("Cold Foam (copo de nieve)", "100 ml"), [["Servir", "Pon la espuma fría encima del cold brew."]], S.clean),
+    tips: ["La espuma fría no necesita esperar: puedes hacerla mientras sale el café.", TIP_COLD_TEMP]},
+  {id: "cold-pressed", cat: "fria", name: "Cold-Pressed Espresso", short: "Espresso extraído en frío", time: "4 min",
+    desc: "Programa <b>cold-pressed</b>: espresso a baja temperatura, más suave y dulce. Con canasta Doble muele 18 g y sirve ≈45 ml (con Luxe: 40 g → ≈90–100 ml).",
+    cup: "Vaso corto con 2–3 hielos", basket: "Doble (o Luxe para cuádruple)", program: "cold-pressed", tamp: "Sí", milk: "—",
+    ing: [["Café en grano", "18 g → 45 ml"], ["Hielo", "2–3 cubos (opcional)"]],
+    buttons: ["dial: cold-pressed", "START GRIND", "TAMP", "START BREW"],
+    steps: () => join(espresso("el vaso", "cold-pressed"), S.clean),
+    tips: ["Si justo antes hiciste una bebida caliente, la máquina puede pedir <b>RINSE</b>: mira la nota de <a href='#/cold-pressed-latte'>Cold-Pressed Latte</a>.", TIP_COLD_TEMP]},
+  {id: "cold-pressed-latte", cat: "fria", name: "Cold-Pressed Latte", short: "Cold-pressed + leche fría + espuma fría", time: "5 min",
+    desc: "La versión más suave del latte frío: cold-pressed doble, leche fría, hielo y Cold Foam encima.",
+    cup: "Vaso alto de 400 ml", basket: "Doble", program: "cold-pressed", tamp: "Sí", milk: "Fría · Cold Foam",
+    ing: [["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml + 100 ml para espuma"], ["Café en grano", "18 g → 45 ml"]],
+    buttons: ["dial: cold-pressed", "START GRIND", "TAMP", "START BREW", "espuma: Cold Foam", "START FROTH"],
+    steps: () => join([["Vaso", "Llena el vaso de hielo y agrega ≈150 ml de leche fría."]], espresso("el vaso", "cold-pressed"),
+      S.milk("Cold Foam (copo de nieve)", "≈ 100 ml"), [["Servir", "Corona con la espuma fría."]], S.clean),
+    tips: ["<b>RINSE:</b> si pides una bebida fría justo después de una caliente, la máquina pide enjuagar. Quita el portafiltro, pon una taza de al menos 355 ml bajo el cabezal y pulsa START BREW (usa ≈250 ml de agua). Mejor: haz primero las frías.", TIP_COLD_TEMP]},
+  {id: "over-ice", cat: "fria", name: "Café Over Ice", short: "Café filtrado directo sobre hielo", time: "5 min",
+    desc: "Programa <b>over ice</b> del modo coffee: extrae un café más concentrado pensado para diluirse con el hielo.",
+    cup: "Vaso grande con hielo", basket: "Luxe", program: "over ice + SIZE", tamp: "Solo en 16 y 18 oz", milk: "Opcional",
+    ing: [["Hielo", "vaso lleno, ANTES de preparar"], ["Café en grano", "lo dosifica la máquina"], ["Tamaño sugerido", "10–12 oz"]],
+    buttons: ["dial: over ice", "SIZE", "START GRIND", "START BREW"],
+    steps: () => join(coffee("over ice", 12, "el vaso lleno de hielo", [["Vaso", "Llena el vaso <b>de hielo</b>."]], false), S.clean),
+    tips: [TIP_ICE_FIRST, TIP_COLD_TEMP]},
+  {id: "espresso-tonic", cat: "fria", name: "Espresso Tonic", short: "Agua tónica + hielo + espresso", time: "4 min",
+    desc: "Refrescante y burbujeante: espresso doble vertido despacio sobre agua tónica con hielo.",
+    cup: "Vaso alto de 350 ml", basket: "Doble", program: "espresso (o cold-pressed)", tamp: "Sí", milk: "—",
+    ing: [["Hielo", "vaso lleno"], ["Agua tónica fría", "120–150 ml"], ["Café en grano", "18 g → 45 ml"], ["Rodaja de naranja o limón", "opcional"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)"],
+    steps: () => join([["Vaso", "Llena el vaso de hielo y sirve la tónica despacio, inclinando el vaso."]], espresso("una tacita aparte"),
+      [["Servir", "Vierte el espresso muy despacio sobre la tónica (hace espuma)."]], S.clean),
+    tips: ["Con <b>cold-pressed</b> queda más suave y menos amargo."]},
+  {id: "iced-chocolate", cat: "fria", name: "Iced Latte de Chocolate", short: "Iced latte + chocolate", time: "5 min",
+    desc: "Mezcla el chocolate con el espresso caliente antes de enfriarlo.",
+    cup: "Vaso alto de 400 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Fría",
+    ing: [["Salsa o polvo de chocolate", "15–20 g"], ["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml"], ["Café en grano", "18 g → 45 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)"],
+    steps: () => join(espresso("una tacita aparte"), [["Mezclar", "Disuelve el chocolate en el espresso caliente."], ["Vaso", "Llena el vaso de hielo y leche fría."], ["Servir", "Vierte la mezcla de espresso y chocolate y revuelve."]], S.clean), tips: []},
+  {id: "iced-caramel", cat: "fria", name: "Iced Latte de Caramelo", short: "Iced latte + caramelo", time: "5 min",
+    desc: "Caramelo mezclado con el espresso y un hilo extra encima.",
+    cup: "Vaso alto de 400 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Fría",
+    ing: [["Caramelo", "15–20 ml"], ["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml"], ["Café en grano", "18 g → 45 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)"],
+    steps: () => join(espresso("una tacita aparte"), [["Mezclar", "Mezcla el caramelo con el espresso caliente."], ["Vaso", "Llena el vaso de hielo y leche fría."], ["Servir", "Vierte la mezcla y termina con un hilo de caramelo."]], S.clean), tips: []},
+  {id: "iced-vanilla", cat: "fria", name: "Iced Latte de Vainilla", short: "Iced latte + vainilla", time: "4 min",
+    desc: "El sirope de vainilla se mezcla bien en frío.",
+    cup: "Vaso alto de 400 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Fría",
+    ing: [["Sirope de vainilla", "10–15 ml"], ["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml"], ["Café en grano", "18 g → 45 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW"],
+    steps: () => join([["Vaso", "Pon la vainilla en el vaso, llénalo de hielo y agrega la leche fría."]], espresso("el vaso"), [["Servir", "Revuelve y sirve."]], S.clean), tips: []},
+  {id: "iced-honey", cat: "fria", name: "Iced Latte de Miel", short: "Iced latte + miel", time: "5 min",
+    desc: "La miel no se disuelve en frío: mézclala primero con el espresso caliente.",
+    cup: "Vaso alto de 400 ml", basket: "Doble", program: "espresso", tamp: "Sí", milk: "Fría",
+    ing: [["Miel", "10–15 g"], ["Hielo", "vaso lleno"], ["Leche fría", "≈ 150 ml"], ["Café en grano", "18 g → 45 ml"]],
+    buttons: ["dial: espresso", "START GRIND", "TAMP", "START BREW (tacita aparte)"],
+    steps: () => join(espresso("una tacita con la miel"), [["Mezclar", "Revuelve hasta disolver la miel."], ["Vaso", "Llena el vaso de hielo y leche fría."], ["Servir", "Vierte el espresso con miel y revuelve."]], S.clean), tips: []},
+];
+
+/* ---------- Photo credits (Wikimedia Commons, free licenses) ---------- */
+const CW = "https://commons.wikimedia.org/wiki/File:";
+const cr = (title, author, license) => ({title, author, license, url: CW + encodeURIComponent(title.replace(/ /g, "_"))});
+const CREDITS = {
+  "portada": cr("Caffe Latte cup.jpg", "Maksym Kozlenko", "CC BY-SA 4.0"),
+  "espresso": cr("Espresso Coffee 01.jpg", "Jubair1985", "CC0"),
+  "espresso-quad": cr("Cup of espresso 02.jpg", "Kritzolina", "CC BY-SA 4.0"),
+  "americano": cr("A cup of Americano in Lano Coffee (Palembang, SS).jpg", "Firzafp", "CC BY-SA 4.0"),
+  "cafe-clasico": cr("Mug of coffee at Black Lion High Roding, Essex, England.jpg", "Acabashi", "CC BY-SA 4.0"),
+  "cafe-rich": cr("Cup of coffee on black background.jpg", "Greenraystudio", "CC BY 3.0"),
+  "cappuccino": cr("Classical Cappuccino in Savour Cafe.jpg", "Peachyeung316", "CC BY-SA 4.0"),
+  "latte": cr("Caffe Latte at Pulse Cafe.jpg", "B adger1", "CC0"),
+  "flat-white": cr("Flat white coffee with pretty feather pattern.jpg", "GeorgeMichaelFarewell", "CC BY-SA 4.0"),
+  "cortado": cr("Cortado-leche-y-leche.jpg", "Sengaja", "CC BY-SA 3.0"),
+  "latte-macchiato": cr("Latte macchiato 2020.jpg", "Richard Broekhuijzen", "CC BY-SA 4.0"),
+  "espresso-macchiato": cr("Cafe Cortado - Luis Tamayo.jpg", "Luis Tamayo", "CC BY-SA 2.0"),
+  "cafe-con-leche": cr("Taza de café con leche.jpg", "Lisa Stevens", "CC BY-SA 2.0"),
+  "mocaccino": cr("Mocha - Si Signore 2024-01-15.jpg", "Andy Li", "CC0"),
+  "caramel-latte": cr("Caramel Latte Macchiato.jpg", "Theactivistuk", "CC BY-SA 4.0"),
+  "vanilla-latte": cr("Caffè latte Michele’s Café Cookham.jpg", "Rho9998", "CC BY 4.0"),
+  "caramel-macchiato": cr("Latte Macchiato (1).jpg", "Hans Erren", "CC BY-SA 4.0"),
+  "honey-latte": cr("Flat white - Si Signore 2024-01-15.jpg", "Andy Li", "CC0"),
+  "latte-canela": cr("Mocha - LOAM 2023-08-22.jpg", "Andy Li", "CC0"),
+  "chocolate-caliente": cr("Mug Of Cocoa (78827175).jpeg", "Dennis Lamczak", "CC BY-SA 3.0"),
+  "affogato": cr("Vinoteca, Smithfield, London (4485849609).jpg", "Ewan Munro", "CC BY-SA 2.0"),
+  "iced-latte": cr("Iced latte - Trading Post Coffee Roasters 2024-06-21.jpg", "Andy Li", "CC0"),
+  "iced-americano": cr("Ice coffee image.jpg", "autor indicado en Commons", "CC BY-SA 3.0"),
+  "cold-brew": cr("Preparation of cold brew coffee 08.jpg", "autor indicado en Commons", "CC BY-SA 3.0"),
+  "cold-brew-leche": cr("Iced latte, Camel's Joint @Fort, Mombasa, 2025 (01).jpg", "Bahnfrend", "CC BY-SA 4.0"),
+  "cold-pressed": cr("Espresso Americano.jpeg", "Sameer.siddhanti", "Dominio público"),
+  "cold-pressed-latte": cr("Iced latte - BROR 2025-04-26.jpg", "Andy Li", "CC0"),
+  "over-ice": cr("Two cups of iced coffee at Coast Cafe, Worthing 2026-05-25.jpg", "Andy Li", "CC0"),
+  "espresso-tonic": cr("Iced Coffee in Glass - Sunshine Coffee - Laramie Cafe (53838344552).jpg", "Tony Webster", "CC BY 2.0"),
+  "iced-chocolate": cr("Iced Mocha - Granny's Café 2024-08-21.jpg", "Andy Li", "CC0"),
+  "iced-caramel": cr("Mocha coffee.jpg", "Ernst Vikne", "CC BY-SA 2.0"),
+  "iced-vanilla": cr("Vanilla Latte.jpg", "Aldiperkasa", "CC BY 4.0"),
+  "iced-honey": cr("Iced latte - Hove Park Cafe 2025-04-06.jpg", "Andy Li", "CC0"),
+};
+
+/* ---------- Guide pages ---------- */
+const PAGES = {
+  flujo: () => `
+    <div class="box"><h2>El flujo básico (espresso)</h2>
+    <p class="muted">Así funciona siempre la ES601. Cada receta repite estos pasos con sus detalles.</p>
+    <ol class="steps" data-key="flujo">${stepsHtml(join(espresso("tu taza"), S.clean))}</ol></div>
+    <div class="box"><h2>¿Qué canasta uso?</h2>
+      <table><tr><th>Canasta</th><th>Programas</th></tr>
+      <tr><td><b>Doble</b> <span class="muted">(viene puesta)</span></td><td>espresso (doble) · cold-pressed doble · base de todas las bebidas con leche</td></tr>
+      <tr><td><b>Luxe</b> (la grande)</td><td>quad · cold-pressed cuádruple · classic · rich · over ice · cold brew</td></tr></table>
+      <p class="muted">La máquina detecta la canasta y solo enciende los programas que sirven con ella.</p></div>
+    <div class="box"><h2>Dosis y volúmenes</h2>
+      <table><tr><th>Programa</th><th>Café molido</th><th>Sale</th></tr>
+      <tr><td>espresso (Doble)</td><td>18 g</td><td>≈45 ml</td></tr>
+      <tr><td>cold-pressed (Doble)</td><td>18 g</td><td>≈45 ml</td></tr>
+      <tr><td>quad / cold-pressed (Luxe)</td><td>40 g</td><td>≈90–100 ml</td></tr>
+      <tr><td>classic · rich · over ice · cold brew</td><td>según tamaño</td><td>6 · 8 · 10 · 12 · 14 · 16 · 18 oz</td></tr></table>
+      <p class="muted">6 oz ≈ 175 ml · 8 ≈ 235 · 10 ≈ 295 · 12 ≈ 355 · 14 ≈ 415 · 16 ≈ 475 · 18 ≈ 530 ml. En 16 y 18 oz se compacta; en tamaños menores solo se nivela.</p></div>
+    <div class="box"><h2>La leche (espumador manos libres)</h2>
+      <ol class="steps" data-key="flujo-leche">${stepsHtml(S.milk("el estilo de tu bebida", "la cantidad de la receta"))}</ol>
+      <table><tr><th>Estilo</th><th>Para</th></tr>
+      <tr><td><b>Steamed Milk</b></td><td>Leche caliente sin espuma: café con leche, cortado, chocolate</td></tr>
+      <tr><td><b>Thin Froth</b></td><td>Capa fina y sedosa: latte, flat white, mocaccino</td></tr>
+      <tr><td><b>Thick Froth</b></td><td>Espuma alta y esponjosa: cappuccino, macchiato</td></tr>
+      <tr><td><b>Cold Foam</b> ❄</td><td>Espuma fría para bebidas con hielo</td></tr></table>
+      <div class="note tip"><b>Buenas prácticas del manual</b>Leche fría de la nevera; la entera espuma mejor. Vegetal: versión barista y elige PLANT-BASED. La UHT puede variar. La de coco calienta pero no hace espuma estable.</div>
+      <div class="note warn"><b>Nunca</b>espumes directo en la taza, ni sin la bandeja de goteo puesta, ni con chocolate, sirope o canela en la jarra.</div></div>`,
+  botones: () => `
+    <div class="box panel"><h2>Panel de control</h2>
+      <p class="muted">Esquema de tu panel (no a escala). Hay controles cuya posición deduje de la foto: si alguno no coincide, avísame.</p>
+      ${panelSvg()}
+      ${[
+        ["START GRIND", "Muele la dosis. Mantenlo pulsado para vaciar granos al cambiar de café."],
+        ["BREW TEMP", "Temperatura de extracción: 3 puntos (baja · media · alta). No aplica a over ice, cold brew ni cold-pressed."],
+        ["POWER", "Enciende y apaga. Se apaga sola tras 20 minutos sin uso."],
+        ["DESCALE", "Se ilumina cuando toca descalcificar (≈90 min)."],
+        ["Dial / START BREW", "Gíralo para elegir programa (espresso, quad, cold-pressed, classic, rich, over ice, cold brew); púlsalo para extraer."],
+        ["SIZE", "Tamaño del modo coffee: 6, 8, 10, 12, 14, 16 o 18 oz."],
+        ["MILK TYPE", "dairy (leche de vaca) o plant-based (vegetal)."],
+        ["Dial de espuma / START FROTH", "Gíralo para el estilo (Steamed, Thin, Thick, Cold Foam); púlsalo para espumar. Mantenlo 3 s para espumar a mano."],
+        ["CLEAN", "Se ilumina cuando toca el ciclo de limpieza (≈6 min)."],
+        ["PURGE", "Enjuaga la varilla de vapor (con la varilla abajo)."],
+      ].map((c, i) => `<div class="ctl"><span class="n">${String.fromCharCode(65 + i)}</span><strong>${c[0]}</strong><span>${c[1]}</span></div>`).join("")}
+      <div class="ctl"><span class="n">⚙</span><strong>Dial de molienda</strong><span>Al costado izquierdo. 1 = más fino, 25 = más grueso. Haz que <b>current</b> sea igual a <b>recommended</b>.</span></div>
+    </div>
+    <div class="box"><h2>Lo que tu máquina NO tiene</h2>
+      <p>Tu ES601 <b>no tiene salida de agua caliente</b> (HOT WATER) ni botón <b>STRENGTH</b>. Para el americano usa un hervidor. Para un café más fuerte usa <b>rich</b> en vez de classic, o una canasta y un tamaño más concentrados.</p></div>
+    <div class="box"><h2>Menú de ajustes</h2>
+      <p>Mantén ${K("BREW TEMP")} 3 segundos (en algunas versiones es ${K("SIZE")}). Gira el dial central para moverte y confirma con ${K("START BREW")}.</p>
+      <table><tr><th>Código</th><th>Ajuste</th></tr>
+      <tr><td>h01</td><td>Pitidos ON/OFF</td></tr><tr><td>h02</td><td>Modo Eco</td></tr>
+      <tr><td>h03</td><td>Mostrar molienda recomendada</td></tr><tr><td>h04</td><td>Reiniciar Barista Assist</td></tr>
+      <tr><td>h05</td><td>Valores de fábrica</td></tr><tr><td>h06</td><td>Temperatura de extracción</td></tr>
+      <tr><td>h07</td><td>Temperatura de la espuma (LO / M / HI)</td></tr><tr><td>h08</td><td>Dureza del agua (hd 0–5)</td></tr></table>
+      <p class="muted">Códigos según el manual de la gama ES600; pueden variar un poco en tu versión.</p></div>`,
+  limpieza: () => `
+    <div class="note warn"><b>Cuidado</b>El cabezal, el portafiltro, la varilla y la jarra quedan muy calientes. No toques la varilla ni la jarra mientras espuma. No quites el portafiltro mientras extrae: está bajo presión.</div>
+    <div class="box"><h2>Después de cada bebida</h2><ol class="steps" data-key="limp-cada">${stepsHtml([
+      ["Café", "Bota el café usado golpeando la canasta sobre la basura."],
+      ["Café", "Saca la canasta del portafiltro, lava ambas con agua tibia y jabón y sécalas."],
+      ["Leche", "Limpia la varilla con un paño húmedo enseguida y bájala para que purgue."],
+      ["Leche", "Lava la jarra y el batidor con agua y jabón."],
+      ["Bandeja", "Si ves el flotador naranja de la bandeja, vacíala."],
+    ])}</ol></div>
+    <div class="box"><h2>Al final del día</h2><ol class="steps" data-key="limp-dia">${stepsHtml([
+      ["Bandeja", "Vacía y lava la bandeja de goteo y sus rejillas (van al lavaplatos)."],
+      ["Varilla", "Antes de apagar, deja la varilla abajo para que purgue."],
+      ["Exterior", "Pasa un paño húmedo por la base."],
+      ["Opcional", "Limpieza profunda de varilla y batidor: jarra hasta MAX con agua y una gota de jabón, y corre <b>Thin Froth</b>."],
+    ])}</ol>
+    <p class="muted">Al lavaplatos: embudo, batidor, disco de limpieza, depósitos de agua y granos, y la bandeja. Las muelas del molino nunca se mojan.</p></div>
+    <div class="box"><h2>Cada semana</h2>
+      <p><b>Molino:</b> con uso diario, límpialo al menos una vez por semana (más seguido con tueste oscuro o descafeinado). Con la máquina apagada y desenchufada: vacía la tolva, retírala, saca la muela girándola (flechas naranjas con <b>ALIGN</b>) y límpiala solo con el cepillo.</p>
+      <p><b>Varilla:</b> si se tapa, usa la aguja del cepillo de limpieza; para limpiarla a fondo, quita la punta con la llave hexagonal del cepillo.</p></div>
+    <div class="box"><h2>Ciclos que pide la máquina</h2>
+      <h3>CLEAN — ≈ 6 minutos</h3><p>Cuando se ilumina ${K("CLEAN")}: bandeja vacía, depósito hasta MAX, canasta Doble + <b>disco de limpieza</b> (asa hacia arriba) + <b>1 pastilla de limpieza</b> en el centro. Instala el portafiltro, pulsa ${K("CLEAN")} y luego el dial central. Al final lava portafiltro y bandeja.</p>
+      <h3>DESCALE — ≈ 90 minutos</h3><p>Cuando se ilumina ${K("DESCALE")}: bandeja vacía. Disuelve el polvo antical Ninja en 1 L de agua en el depósito (o 500 ml de vinagre blanco + agua hasta la línea <b>Descale</b>). Canasta Doble en el portafiltro, portafiltro puesto, jarra en su plataforma con la varilla dentro y un recipiente de 500 ml debajo. Pulsa ${K("DESCALE")} y luego el dial central.</p>
+      <p>Al terminar: lava portafiltro, bandeja y jarra; llena el depósito con agua limpia; corre un café <b>classic 12 oz</b> para enjuagar y luego ${K("PURGE")} sin la jarra.</p>
+      <h3>Filtro de agua</h3><p>Cámbialo cada 2 meses (remojo 5 min y enjuague antes de instalarlo).</p></div>`,
+  problemas: () => `
+    <div class="box"><h2>¿Cómo sale tu espresso?</h2>
+      <table><tr><th></th><th>Muy rápido</th><th>Bien</th><th>Muy lento</th></tr>
+      <tr><td>Tiempo</td><td>&lt; 20 s</td><td><b>28–38 s</b></td><td>&gt; 38 s</td></tr>
+      <tr><td>Color</td><td>Café pálido</td><td>Caramelo dorado</td><td>Muy oscuro</td></tr>
+      <tr><td>Sabor</td><td>Ácido, aguado</td><td>Dulce, redondo</td><td>Amargo, quemado</td></tr>
+      <tr><td>Causa</td><td>Molienda gruesa o compactación suave</td><td>—</td><td>Molienda fina o compactación muy fuerte</td></tr></table>
+      <div class="note tip"><b>Qué hacer (sin pelear con la máquina)</b>Deja terminar la bebida y en la siguiente <b>iguala current con recommended</b>: Barista Assist ajusta la recomendación según cómo salió la anterior. Con granos nuevos tarda 2–3 bebidas en dar con el punto. Compacta firme, sin pasar de ≈15 kg.</div>
+      <p><b>Café filtrado amargo</b> → sube un poco el número de molienda (más grueso). <b>Ácido</b> → bájalo (más fino). También puedes bajar o subir ${K("BREW TEMP")}.</p></div>
+    <div class="box"><h2>Avisos del panel</h2><table><tr><th>Aviso</th><th>Qué hacer</th></tr>
+      <tr><td><b>ADD WATER</b></td><td>Llena el depósito (agua fría o ambiente) o vuelve a asentarlo; luego START BREW.</td></tr>
+      <tr><td><b>ADD BEANS</b></td><td>Agrega granos. Si hay granos, desenchufa y empújalos suavemente hacia las muelas.</td></tr>
+      <tr><td><b>INSTALL PORTAFILTER</b></td><td>Portafiltro nivelado y hasta el fondo en el soporte de molienda; limpia el soporte con el cepillo.</td></tr>
+      <tr><td><b>INSTALL FUNNEL</b></td><td>Pon el embudo alineando las muescas.</td></tr>
+      <tr><td><b>INSTALL HOPPER</b></td><td>Bloquea la tolva girando la manija a la derecha.</td></tr>
+      <tr><td><b>INSTALL JUG</b></td><td>Jarra sobre la plataforma; base y plataforma secas.</td></tr>
+      <tr><td><b>PURGE</b></td><td>Baja la varilla o pulsa PURGE.</td></tr>
+      <tr><td><b>RINSE</b></td><td>Bebida fría tras una caliente: sin portafiltro, taza ≥355 ml bajo el cabezal y START BREW.</td></tr>
+      <tr><td><b>CLEAN / DESCALE</b></td><td>Toca el ciclo: ver <a href="#/limpieza">Limpieza</a>.</td></tr>
+      <tr><td><b>Er + número</b></td><td>Contacta el servicio técnico de Ninja.</td></tr></table></div>
+    <div class="box"><h2>Otros casos</h2>
+      <p><b>No arranca la espuma:</b> espera a que caliente; revisa agua, que la varilla esté dentro de la jarra y que haya leche al menos hasta MIN.</p>
+      <p><b>Café poco caliente:</b> entibia la taza, sube ${K("BREW TEMP")} o descalcifica.</p>
+      <p><b>Sale café por el borde del portafiltro:</b> limpia el borde de la canasta y bloquéalo bien (punto naranja con la flecha).</p>
+      <p><b>La bandeja se llena rápido:</b> es normal; la máquina descarga agua al extraer y al purgar la varilla.</p></div>`,
+  fuentes: () => `
+    <div class="box"><h2>Fuentes y revisión</h2>
+      <p>Revisado el <b>27 de noviembre de 2026</b> contra:</p>
+      <ul>
+        <li>La foto del panel de tu ES601: programas, SIZE en onzas, BREW TEMP y estilos de espuma.</li>
+        <li><a href="https://www.appliancesonline.com.au/ak/4/f/c/b/4fcb79f3b4bb496e1debc23478839c91030268f4_ES601ANZ_IB_MP_Mv8_LR.pdf" rel="noopener">Ninja Luxe Café ES601ANZ — Owner's Guide (PDF)</a>: canastas, dosis, compactado, espuma, limpieza, avisos.</li>
+        <li><a href="https://m.media-amazon.com/images/I/C1Cqij51PsL.pdf" rel="noopener">Gama ES600EU — Guía del usuario en español (PDF)</a></li>
+        <li><a href="https://www.sharkninja.com/ninja-luxe-cafe-premier/ES601.html" rel="noopener">Página oficial del producto ES601 (SharkNinja)</a></li>
+      </ul>
+      <div class="note warn"><b>Ojo con la región</b>Los manuales de Australia y Europa traen HOT WATER y STRENGTH; <b>tu panel no los tiene</b>, así que esta guía no los usa. Las dosis, el compactado, la espuma y la limpieza son iguales en toda la gama.</div>
+      <p class="muted">Las cantidades de leche, siropes, chocolate, miel y tónica son referencias de cafetería, no especificaciones de Ninja. Las dosis de café y los volúmenes sí salen del manual.</p></div>
+    <div class="box"><h2>Créditos de las fotos</h2>
+      <p class="muted">Fotos de Wikimedia Commons, recortadas y optimizadas. Son fotos de referencia de cada bebida, no de esta máquina.</p>
+      <ul>${Object.entries(CREDITS).map(([id, c]) => `<li><b>${(R.find((r) => r.id === id) || {name: "Portada"}).name}</b>: <a href="${c.url}" rel="noopener">${esc(c.title)}</a> · ${esc(c.author)} · ${c.license}</li>`).join("")}</ul></div>`,
+};
+const PAGE_TITLES = {flujo: "El flujo básico", botones: "Guía de botones", limpieza: "Limpieza y mantenimiento", problemas: "Problemas y avisos", fuentes: "Fuentes"};
+
+function panelSvg() {
+  const T = (x, y, t, size = 8, col = "#9ec5ff", anchor = "middle") => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" fill="${col}" font-family="system-ui">${t}</text>`;
+  const knob = (x, y, r, l) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#b9bec4" stroke="#6b7076" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r - 5}" fill="#8f959b"/>
+    <circle cx="${x + r - 2}" cy="${y - r + 2}" r="7" fill="#8a4b22"/>${T(x + r - 2, y - r + 5, l, 8, "#fff")}`;
+  return `<svg viewBox="0 0 360 200" role="img" aria-label="Esquema del panel de la ES601 con controles A a J">
+    <rect x="2" y="2" width="356" height="196" rx="14" fill="#0f1115"/>
+    ${T(45, 18, "grind")}${T(130, 18, "espresso")}${T(225, 18, "coffee")}${T(315, 18, "froth")}
+    ${T(30, 50, "11", 18, "#cfe3ff")}${T(66, 50, "25", 18, "#cfe3ff")}${T(30, 60, "current", 6)}${T(66, 60, "recomm.", 6)}
+    ${T(48, 74, "● ● ●  brew temp", 6)}
+    ${T(130, 36, "espresso", 7)}${T(130, 46, "quad", 7)}${T(130, 56, "cold-pressed", 7)}
+    ${T(225, 34, "classic", 7)}${T(225, 43, "rich", 7)}${T(225, 52, "over ice", 7)}${T(225, 61, "cold brew", 7)}
+    ${T(225, 76, "6 8 10 12 14 16 18  size (oz)", 6)}
+    ${T(315, 40, "☕ ☕ ☕ ❄", 9)}${T(315, 58, "dairy · plant-based", 6)}
+    <rect x="10" y="88" width="340" height="104" rx="10" fill="#c7ccd1" opacity=".18"/>
+    ${knob(36, 112, 13, "A")}${knob(76, 112, 13, "B")}
+    <circle cx="36" cy="150" r="8" fill="#555"/>${T(36, 153, "⏻", 9, "#fff")}<circle cx="36" cy="150" r="0"/>
+    <circle cx="44" cy="142" r="7" fill="#8a4b22"/>${T(44, 145, "C", 8, "#fff")}
+    <circle cx="76" cy="150" r="8" fill="#555"/>${T(76, 170, "descale", 7, "#ddd")}
+    <circle cx="84" cy="142" r="7" fill="#8a4b22"/>${T(84, 145, "D", 8, "#fff")}
+    ${knob(165, 135, 26, "E")}${T(165, 100, "start brew", 7, "#ddd")}
+    ${knob(230, 120, 15, "F")}${T(230, 150, "size", 7, "#ddd")}
+    ${knob(280, 115, 13, "G")}${T(280, 140, "milk type", 6, "#ddd")}
+    ${knob(325, 115, 15, "H")}${T(325, 140, "start froth", 6, "#ddd")}
+    <circle cx="285" cy="165" r="7" fill="#555"/>${T(285, 185, "clean", 7, "#ddd")}<circle cx="293" cy="158" r="6" fill="#8a4b22"/>${T(293, 161, "I", 7, "#fff")}
+    <circle cx="320" cy="165" r="7" fill="#555"/>${T(320, 185, "purge", 7, "#ddd")}<circle cx="328" cy="158" r="6" fill="#8a4b22"/>${T(328, 161, "J", 7, "#fff")}
+  </svg>`;
+}
+
+/* ---------- Rendering ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const strip = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const CAT_TAG = {negro: "☕ Negro", leche: "🥛 Con leche", especial: "✨ Especial", fria: "❄ Fría"};
+let filter = "all";
+
+function pic(r, eager = false) {
+  if (!CREDITS[r.id]) return `<span style="font-size:48px" aria-hidden="true">☕</span>`;
+  return `<img src="images/${r.id}.jpg" alt="${esc(r.name)}" width="480" height="480" ${eager ? "" : 'loading="lazy"'} decoding="async">`;
+}
+
+function card(r) {
+  return `<a class="card" href="#/${r.id}"><div class="art">${pic(r)}</div>
+    <div class="meta"><h3>${r.name}</h3><p>${r.short}</p><span class="tag">${CAT_TAG[r.cat]} · ${r.time}</span></div></a>`;
+}
+
+function renderGrid() {
+  const q = strip($("#q").value.trim());
+  const list = R.filter((r) => (filter === "all" || r.cat === filter) && (!q || strip(r.name + " " + r.short).includes(q)));
+  const grouped = filter === "all" && !q;
+  $("#grid").innerHTML = grouped
+    ? CATS.map(([c, title]) => `<h2 class="section-title grid-title">${title}</h2>` + R.filter((r) => r.cat === c).map(card).join("")).join("")
+    : list.map(card).join("");
+  $("#empty").hidden = list.length > 0;
+}
+
+function stepsHtml(steps) {
+  return steps.map(([phase, txt], i) => `<li><label><input type="checkbox" aria-label="Paso ${i + 1}"><span><span class="phase">${phase}</span>${txt}</span></label></li>`).join("");
+}
+
+function bindChecklist(root, key) {
+  root.querySelectorAll(".steps").forEach((ol) => {
+    const k = "cg:" + (ol.dataset.key || key);
+    const saved = JSON.parse(sessionStorage.getItem(k) || "[]");
+    const boxes = [...ol.querySelectorAll("input")];
+    const bar = root.querySelector(`[data-bar="${ol.dataset.key}"] i`);
+    const upd = () => { const done = boxes.filter((b) => b.checked).length; if (bar) bar.style.width = (100 * done / boxes.length) + "%";
+      const c = root.querySelector(`[data-count="${ol.dataset.key}"]`); if (c) c.textContent = `${done} de ${boxes.length}`; };
+    boxes.forEach((b, i) => { b.checked = saved.includes(i); b.addEventListener("change", () => {
+      sessionStorage.setItem(k, JSON.stringify(boxes.map((x, j) => x.checked ? j : -1).filter((j) => j >= 0))); upd(); }); });
+    upd();
+  });
+  root.querySelectorAll("[data-reset]").forEach((btn) => btn.addEventListener("click", () => {
+    const ol = root.querySelector(`.steps[data-key="${btn.dataset.reset}"]`);
+    ol.querySelectorAll("input").forEach((b) => { b.checked = false; });
+    sessionStorage.removeItem("cg:" + btn.dataset.reset); ol.querySelector("input").dispatchEvent(new Event("change"));
+  }));
+}
+
+function renderRecipe(r) {
+  const related = R.filter((x) => x.id !== r.id && x.cat === r.cat).slice(0, 5);
+  return `
+    <div class="d-hero"><div class="art">${pic(r, true)}</div>
+      <div><h1>${r.name}</h1><p>${r.desc}</p></div></div>
+    <div class="facts">
+      <div class="fact"><small>Tiempo</small><strong>${r.time}</strong></div>
+      <div class="fact"><small>Taza</small><strong>${r.cup}</strong></div>
+      <div class="fact"><small>Canasta</small><strong>${r.basket}</strong></div>
+      <div class="fact"><small>Programa</small><strong>${r.program}</strong></div>
+      <div class="fact"><small>Molienda</small><strong>La recommended</strong></div>
+      <div class="fact"><small>Compactar</small><strong>${r.tamp}</strong></div>
+      <div class="fact"><small>Leche / espuma</small><strong>${r.milk}</strong></div>
+      <div class="fact"><small>Café</small><strong>Colombiano, tostión media</strong></div>
+    </div>
+    <div class="box"><h2>Necesitas</h2><ul class="ing">${r.ing.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul>
+      <p class="muted">Agua filtrada en el depósito. Leche entera fría si la receta lleva leche.</p></div>
+    <div class="box"><h2>Botones en orden</h2><div class="btnseq">${r.buttons.map((b) => {
+      const isDial = /^(dial|espuma)/.test(b);
+      return `<span class="k${isDial ? " d" : ""}">${esc(b)}</span>`; }).join('<span class="arrow" aria-hidden="true">→</span>')}</div></div>
+    <div class="box"><div class="row"><h2 style="margin:0">Paso a paso</h2><span class="muted" data-count="${r.id}"></span></div>
+      <div class="progress" data-bar="${r.id}"><i></i></div>
+      <ol class="steps" data-key="${r.id}">${stepsHtml(r.steps())}</ol>
+      <div class="row" style="margin-top:10px"><button class="btn" type="button" data-reset="${r.id}">Reiniciar pasos</button>
+      <a class="btn primary" href="#/" style="display:inline-flex;align-items:center;text-decoration:none">Listo · volver</a></div></div>
+    ${r.tips.map((t) => `<div class="note tip">${t}</div>`).join("")}
+    <div class="note warn"><b>Cuidado</b>Cabezal, portafiltro, varilla y jarra quedan muy calientes. No quites el portafiltro mientras extrae.</div>
+    <h2 class="section-title">Otras bebidas</h2>
+    <div class="related">${related.map((x) => `<a href="#/${x.id}">${x.name}</a>`).join("")}<a href="#/flujo">El flujo básico</a><a href="#/limpieza">Limpieza</a></div>`;
+}
+
+function route() {
+  const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  const d = $("#detail");
+  if (!id) { document.body.classList.remove("in-detail"); document.title = "Home Coffee Bar · Ninja Luxe Café ES601"; return; }
+  const r = R.find((x) => x.id === id);
+  if (r) { d.innerHTML = renderRecipe(r); document.title = r.name + " · Home Coffee Bar"; }
+  else if (PAGES[id]) { d.innerHTML = `<h1 class="section-title" style="font-size:30px;margin-top:20px">${PAGE_TITLES[id]}</h1>` + PAGES[id](); document.title = PAGE_TITLES[id] + " · Home Coffee Bar"; }
+  else { location.hash = "#/"; return; }
+  document.body.classList.add("in-detail");
+  bindChecklist(d, id);
+  window.scrollTo(0, 0);
+  const h = d.querySelector("h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true}); }
+}
+
+/* ---------- Theme ---------- */
+function setTheme(t) { document.documentElement.dataset.theme = t; localStorage.setItem("cg:theme", t);
+  $('meta[name="theme-color"]').content = t === "dark" ? "#17110d" : "#f6efe4"; }
+setTheme(localStorage.getItem("cg:theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("#themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+/* ---------- Events ---------- */
+$("#q").addEventListener("input", renderGrid);
+document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => {
+  filter = c.dataset.f; document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", String(x === c))); renderGrid(); }));
+$("#backBtn").addEventListener("click", () => { location.hash = "#/"; });
+addEventListener("hashchange", route);
+renderGrid();
+route();
+</script>
+</body>
+</html>
